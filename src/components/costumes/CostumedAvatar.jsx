@@ -552,20 +552,23 @@ const HeroMask = ({ face }) => {
   const meta = FACE_META[face];
   if (!meta) return null;
   const c = heroColors(face);
-  const [l, eyeLine] = faceToView(meta.left + 4, meta.eyeY);
-  const [r] = faceToView(meta.right - 4, meta.eyeY);
-  // la línea detectada cae un poco alta (cejas), así que el antifaz baja unos píxeles
-  const eye = eyeLine + 6;
+  const [l, eyeLine] = faceToView(meta.left + 2, meta.eyeY);
+  const [r] = faceToView(meta.right - 2, meta.eyeY);
+  // Agujeros grandes: aunque la línea de ojos no sea exacta, los ojos siempre quedan adentro
+  const eye = eyeLine + 9;
   const cx = (l + r) / 2;
   const w = r - l;
-  const ex = w * 0.24;
-  const mask = `M ${l} ${eye - 6} C ${l + w * 0.15} ${eye - 26} ${cx - w * 0.12} ${eye - 22} ${cx} ${eye - 12}
-    C ${cx + w * 0.12} ${eye - 22} ${r - w * 0.15} ${eye - 26} ${r} ${eye - 6}
-    C ${r - w * 0.05} ${eye + 16} ${cx + w * 0.2} ${eye + 24} ${cx + 8} ${eye + 12}
-    Q ${cx} ${eye + 4} ${cx - 8} ${eye + 12}
-    C ${cx - w * 0.2} ${eye + 24} ${l + w * 0.05} ${eye + 16} ${l} ${eye - 6} Z
-    M ${cx - ex - 15} ${eye} a 15 9 0 1 0 30 0 a 15 9 0 1 0 -30 0 Z
-    M ${cx + ex - 15} ${eye} a 15 9 0 1 0 30 0 a 15 9 0 1 0 -30 0 Z`;
+  const ex = w * 0.23; // distancia de cada ojo al centro
+  const hx = w * 0.15; // radio horizontal del agujero
+  const hy = w * 0.11; // radio vertical del agujero
+  const mask = `M ${l - 4} ${eye - hy * 0.6}
+    C ${l + w * 0.12} ${eye - hy * 2.6} ${cx - w * 0.12} ${eye - hy * 2.3} ${cx} ${eye - hy * 1.2}
+    C ${cx + w * 0.12} ${eye - hy * 2.3} ${r - w * 0.12} ${eye - hy * 2.6} ${r + 4} ${eye - hy * 0.6}
+    C ${r - w * 0.02} ${eye + hy * 2.2} ${cx + w * 0.18} ${eye + hy * 2.4} ${cx + 7} ${eye + hy * 1.1}
+    Q ${cx} ${eye + hy * 0.5} ${cx - 7} ${eye + hy * 1.1}
+    C ${cx - w * 0.18} ${eye + hy * 2.4} ${l + w * 0.02} ${eye + hy * 2.2} ${l - 4} ${eye - hy * 0.6} Z
+    M ${cx - ex - hx} ${eye} a ${hx} ${hy} 0 1 0 ${hx * 2} 0 a ${hx} ${hy} 0 1 0 ${-hx * 2} 0 Z
+    M ${cx + ex - hx} ${eye} a ${hx} ${hy} 0 1 0 ${hx * 2} 0 a ${hx} ${hy} 0 1 0 ${-hx * 2} 0 Z`;
   return (
     <g>
       <path d={mask} fill={shade(c.cape, -0.15)} fillRule="evenodd" stroke="#111" strokeWidth="2.5" opacity="0.96" />
