@@ -155,9 +155,106 @@ export const PALETTE_GOT = [
   "#c5d8eb",
 ];
 
+export const PALETTE_NAVIDAD = [
+  "#c8102e",
+  "#1e6b3a",
+  "#f5efe0",
+  "#d4a017",
+  "#8e0c20",
+  "#2e8b57",
+  "#c8102e",
+  "#14532d",
+  "#d4a017",
+];
+
+export const PALETTE_SUPERHEROE = [
+  "#e63946",
+  "#1d4ed8",
+  "#ffd60a",
+  "#7c3aed",
+  "#e63946",
+  "#1d4ed8",
+  "#ffd60a",
+  "#111827",
+  "#f97316",
+];
+
+export const PALETTE_ESPACIAL = [
+  "#240046",
+  "#3a0ca3",
+  "#4361ee",
+  "#4cc9f0",
+  "#7209b7",
+  "#f72585",
+  "#3a0ca3",
+  "#4895ef",
+  "#560bad",
+];
+
+export const PALETTE_PIRATAS = [
+  "#5c3a1e",
+  "#a4161a",
+  "#e9d8a6",
+  "#1f3b4d",
+  "#8b5a2b",
+  "#c9a227",
+  "#3d2817",
+  "#2a6f6f",
+  "#a4161a",
+];
+
+export const PALETTE_ASADO = [
+  "#7f1d1d",
+  "#ea580c",
+  "#292524",
+  "#b45309",
+  "#dc2626",
+  "#44403c",
+  "#f59e0b",
+  "#7c2d12",
+  "#57534e",
+];
+
+export const PALETTE_ANIO_NUEVO = [
+  "#111111",
+  "#d4af37",
+  "#c0c0c0",
+  "#1f1f24",
+  "#f5d76e",
+  "#6b7280",
+  "#0f172a",
+  "#b8860b",
+  "#e5e7eb",
+];
+
+export const PALETTE_GAUCHO = [
+  "#8b5a2b",
+  "#75aadb",
+  "#f5e6c8",
+  "#5c3a1e",
+  "#b3122b",
+  "#d6b88a",
+  "#3f2a14",
+  "#5b93c7",
+  "#c2410c",
+];
+
+export const PALETTE_REALEZA = [
+  "#7f1d1d",
+  "#d4af37",
+  "#4c1d95",
+  "#f5f0e1",
+  "#991b1b",
+  "#b8860b",
+  "#581c87",
+  "#d4af37",
+  "#450a0a",
+];
+
 export const PALETTES = {
   argentina: {
     id: "argentina",
+    wheelStyle: "albiceleste",
     name: "Argentina",
     colors: PALETTE_ARGENTINA,
     pointer: "/pointers/Messi.png",
@@ -166,12 +263,14 @@ export const PALETTES = {
   },
   river: {
     id: "river",
+    wheelStyle: "banda",
     name: "River Plate",
     colors: PALETTE_RIVER,
     pointer: "/pointers/River.png",
   },
   meli: {
     id: "meli",
+    wheelStyle: "meli",
     name: "Mercado Libre",
     colors: PALETTE_MELI,
     pointer: "/pointers/Meli.png",
@@ -179,6 +278,7 @@ export const PALETTES = {
   },
   harryPotter: {
     id: "harryPotter",
+    wheelStyle: "magia",
     name: "Harry Potter",
     colors: PALETTE_HARRY_POTTER,
     pointer: "/pointers/HarryPotter.png",
@@ -187,6 +287,7 @@ export const PALETTES = {
   },
   got: {
     id: "got",
+    wheelStyle: "hierro",
     name: "Game of Thrones",
     colors: PALETTE_GOT,
     pointer: "/pointers/ManoDelRey.png",
@@ -195,6 +296,7 @@ export const PALETTES = {
   },
   claude: {
     id: "claude",
+    wheelStyle: "claude",
     name: "Claude",
     colors: PALETTE_CLAUDE,
     pointerType: "claude",
@@ -209,8 +311,81 @@ export const PALETTES = {
     center: "/centers/Las%20Vegas.png",
     wheelStyle: "vegas",
   },
+  navidad: {
+    id: "navidad",
+    name: "Navidad",
+    colors: PALETTE_NAVIDAD,
+    pointer: "/pointers/Baston.svg",
+    pointerClass: "navidad",
+    center: "/centers/Navidad.svg",
+    wheelStyle: "navidad",
+  },
+  superheroe: {
+    id: "superheroe",
+    name: "Superhéroes",
+    colors: PALETTE_SUPERHEROE,
+    pointer: "/pointers/Rayo.svg",
+    pointerClass: "rayo",
+    center: "/centers/Pow.svg",
+    wheelStyle: "comic",
+  },
+  espacial: {
+    id: "espacial",
+    name: "Espacial",
+    colors: PALETTE_ESPACIAL,
+    pointer: "/pointers/Cohete.svg",
+    pointerClass: "cohete",
+    center: "/centers/Planeta.svg",
+    wheelStyle: "space",
+  },
+  piratas: {
+    id: "piratas",
+    name: "Piratas",
+    colors: PALETTE_PIRATAS,
+    pointer: "/pointers/Espada.svg",
+    pointerClass: "espada",
+    center: "/centers/Brujula.svg",
+    wheelStyle: "pirate",
+  },
+  asado: {
+    id: "asado",
+    name: "Asado",
+    colors: PALETTE_ASADO,
+    pointer: "/pointers/Pinza.svg",
+    pointerClass: "pinza",
+    center: "/centers/Chori.svg",
+    wheelStyle: "asado",
+  },
+  anioNuevo: {
+    id: "anioNuevo",
+    name: "Año Nuevo",
+    colors: PALETTE_ANIO_NUEVO,
+    pointer: "/pointers/Copa.svg",
+    pointerClass: "copa",
+    center: "/centers/Reloj.svg",
+    wheelStyle: "gala",
+  },
+  gaucho: {
+    id: "gaucho",
+    name: "Gaucho",
+    colors: PALETTE_GAUCHO,
+    pointer: "/pointers/Mate.svg",
+    pointerClass: "mate",
+    center: "/centers/Rastra.svg",
+    wheelStyle: "cuero",
+  },
+  realeza: {
+    id: "realeza",
+    name: "Realeza",
+    colors: PALETTE_REALEZA,
+    pointer: "/pointers/Cetro.svg",
+    pointerClass: "cetro",
+    center: "/centers/Joya.svg",
+    wheelStyle: "royal",
+  },
   footballTeams: {
     id: "footballTeams",
+    wheelStyle: "cancha",
     name: "Equipos Futbol",
     colors: PALETTE_FOOTBALL_TEAMS,
     pointer: "/pointers/Botin.png",
@@ -228,4 +403,12 @@ export const PALETTE_IDS = [
   "claude",
   "vegas",
   "footballTeams",
+  "navidad",
+  "superheroe",
+  "espacial",
+  "piratas",
+  "asado",
+  "anioNuevo",
+  "gaucho",
+  "realeza",
 ];
