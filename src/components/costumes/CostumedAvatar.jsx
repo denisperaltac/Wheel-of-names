@@ -552,8 +552,10 @@ const HeroMask = ({ face }) => {
   const meta = FACE_META[face];
   if (!meta) return null;
   const c = heroColors(face);
-  const [l, eye] = faceToView(meta.left + 4, meta.eyeY);
+  const [l, eyeLine] = faceToView(meta.left + 4, meta.eyeY);
   const [r] = faceToView(meta.right - 4, meta.eyeY);
+  // la línea detectada cae un poco alta (cejas), así que el antifaz baja unos píxeles
+  const eye = eyeLine + 6;
   const cx = (l + r) / 2;
   const w = r - l;
   const ex = w * 0.24;
