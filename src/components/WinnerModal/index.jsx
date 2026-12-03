@@ -8,6 +8,7 @@ import { PumpkinConfetti } from "../PumpkinConfetti";
 
 const COUNTDOWN_TOTAL_SECONDS = 150;
 const PROMOTED_THRESHOLD = -60;
+const EXTRA_SECONDS = 30;
 
 const COUNTDOWN_PALETTE = [
   "#2ecc71",
@@ -319,6 +320,16 @@ const WinnerModal = ({
           >
             Siguiente
           </button>
+          {!promoted && (
+            <button
+              type="button"
+              className="winner-modal__btn winner-modal__btn--extra"
+              onClick={() => setRemainingSeconds((prev) => prev + EXTRA_SECONDS)}
+              title="Sumar 30 segundos al reloj"
+            >
+              +30 seg
+            </button>
+          )}
         </div>
       </div>
     </div>
