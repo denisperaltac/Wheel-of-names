@@ -490,7 +490,9 @@ const WheelOfNames = () => {
         winnerDisplayName={
           winner && isGotWheel && winnerBadge
             ? formatGotDisplayName(resolveDriverName(winner), winnerBadge)
-            : winner
+            : winner && isHarryPotterWheel && winnerBadge
+              ? `${winner} ${winnerBadge.name}`
+              : winner
         }
         winnerImage={
           winner
