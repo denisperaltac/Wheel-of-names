@@ -500,6 +500,7 @@ const WheelOfNames = () => {
             : null
         }
         winnerBadge={winnerBadge}
+        themeId={paletteId}
         isVegasTheme={isVegasWheel}
         onClose={handleClose}
         onRemoveAndClose={handleRemoveAndClose}

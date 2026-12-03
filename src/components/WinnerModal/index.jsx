@@ -1,4 +1,7 @@
 import { useState, useEffect, useRef } from "react";
+import { CostumedAvatar, hasFace } from "../costumes/CostumedAvatar";
+import { getCostume } from "../costumes/costumes";
+import { resolveDriverName } from "../drivers";
 
 import { Confetti } from "../Confetti";
 import { PumpkinConfetti } from "../PumpkinConfetti";
@@ -61,13 +64,14 @@ const getTelegramProgress = (remainingSeconds) => {
   return Math.min(elapsed / Math.abs(PROMOTED_THRESHOLD), 1);
 };
 
-const BOCA_NOT_FOUND_NAMES = new Set(["Gio", "Pelu"]);
+const BOCA_NOT_FOUND_NAMES = new Set(["Gio", "Pelu", "Exequi"]);
 
 const WinnerModal = ({
   winner,
   winnerDisplayName,
   winnerImage,
   winnerBadge,
+  themeId,
   isVegasTheme,
   onClose,
   onRemoveAndClose,
@@ -141,6 +145,14 @@ const WinnerModal = ({
     : 0;
   const showPromotedArrival = promoted && promotedElapsed < 0;
   const houseTheme = winnerBadge?.theme ?? null;
+  // Traje: el del escudo que salió (casa / equipo) o, si la rueda no tiene escudos, el de la paleta
+  const costume = winnerBadge ? getCostume(winnerBadge.id) : getCostume(themeId);
+  const canonicalName = resolveDriverName(winner);
+  const faceName =
+    canonicalName === "Jose" && remainingSeconds <= 0 ? "JoseOld" : canonicalName;
+  const showCostume = Boolean(costume && hasFace(faceName));
+  // Pelu y Gio no se bancan la de Boca: a los 2 segundos se la sacan y aparece la de River
+  const swapToRiver = showCostume && showBocaNotFound && winnerBadge?.id === "boca";
   const displayName = winnerDisplayName ?? winner;
 
   const closeWithState = (callback) => {
@@ -184,9 +196,37 @@ const WinnerModal = ({
         {isVegasTheme && (
           <p className="winner-modal__jackpot">JACKPOT WINNER</p>
         )}
-        {(displayImage || winnerBadge?.logo || showBocaNotFound) && (
+        {(displayImage || showCostume || winnerBadge?.logo || showBocaNotFound) && (
           <div className="winner-modal__hero">
-            {displayImage && (
+            {swapToRiver ? (
+              <div className="winner-modal__photo-stack">
+                <CostumedAvatar
+                  className="winner-modal__photo winner-modal__photo--costume"
+                  face={faceName}
+                  costume={getCostume("river")}
+                  name={displayName}
+                  alt={displayName}
+                />
+                <CostumedAvatar
+                  className="winner-modal__photo winner-modal__photo--costume winner-modal__photo--shirt-off"
+                  onlyOutfit
+                  face={faceName}
+                  costume={costume}
+                  logo={winnerBadge?.logo}
+                  name={displayName}
+                  alt=""
+                />
+              </div>
+            ) : showCostume ? (
+              <CostumedAvatar
+                className="winner-modal__photo winner-modal__photo--costume"
+                face={faceName}
+                costume={costume}
+                logo={winnerBadge?.logo}
+                name={displayName}
+                alt={displayName}
+              />
+            ) : displayImage && (
               <img
                 className="winner-modal__photo"
                 src={displayImage}

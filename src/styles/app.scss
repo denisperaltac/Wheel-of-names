@@ -1,4 +1,5 @@
 @use 'sass:color';
+@use 'sass:string';
 @use 'variables' as *;
 
 html,
@@ -257,6 +258,764 @@ $wheel-glow: rgb(74 158 255 / 15%);
   }
 }
 
+// ---------- Clásicas renovadas ----------
+@mixin theme-chip($border, $color, $bg, $font: null) {
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: $border;
+    color: $color;
+    background: $bg;
+
+    @if $font {
+      font-family: string.unquote($font);
+    }
+  }
+
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Argentina: cielo celeste, Sol de Mayo y papelitos de cancha
+.wheel-page[data-palette='argentina'] {
+  background:
+    radial-gradient(circle at 50% 45%, rgb(246 180 14 / 18%) 0%, transparent 38%),
+    repeating-linear-gradient(90deg, rgb(117 170 219 / 9%) 0 12vw, transparent 12vw 24vw),
+    linear-gradient(180deg, #0c2a4a 0%, #123a63 50%, #071a2e 100%);
+
+  @include theme-chip(#75aadb, #ffffff, rgb(18 58 99 / 94%));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(35deg, #fff 0 0),
+      linear-gradient(-20deg, #75aadb 0 0),
+      linear-gradient(60deg, #fff 0 0),
+      linear-gradient(10deg, #75aadb 0 0);
+    background-size: 7px 4px, 6px 4px, 5px 3px, 7px 3px;
+    background-repeat: no-repeat;
+    animation: papelitos 7s linear infinite;
+    opacity: 0.8;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(3px 2px at 30px 40px, #fff 50%, transparent 51%),
+      radial-gradient(3px 2px at 160px 120px, #75aadb 50%, transparent 51%),
+      radial-gradient(2px 3px at 260px 60px, #fff 50%, transparent 51%),
+      radial-gradient(3px 2px at 90px 200px, #75aadb 50%, transparent 51%),
+      radial-gradient(2px 3px at 320px 230px, #fff 50%, transparent 51%);
+    background-size: 360px 270px;
+    animation: snow-fall-near 9s linear infinite;
+    opacity: 0.7;
+  }
+}
+
+@keyframes papelitos {
+  from {
+    background-position: 10% -5%, 40% -10%, 70% -2%, 90% -8%;
+  }
+
+  to {
+    background-position: 14% 105%, 36% 110%, 74% 102%, 86% 108%;
+  }
+}
+
+// River: banda roja cruzando el fondo y luces de estadio
+.wheel-page[data-palette='river'] {
+  background:
+    linear-gradient(135deg, transparent 0 38%, rgb(208 0 39 / 22%) 38% 52%, transparent 52%),
+    radial-gradient(ellipse 30% 25% at 8% 0%, rgb(255 255 255 / 22%) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 25% at 92% 0%, rgb(255 255 255 / 22%) 0%, transparent 70%),
+    linear-gradient(180deg, #111 0%, #1b1b1f 55%, #0a0a0a 100%);
+
+  @include theme-chip(#d00027, #ffffff, rgb(20 20 22 / 94%));
+}
+
+// Mercado Libre: amarillo con caminos de envío punteados
+.wheel-page[data-palette='meli'] {
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 40%, rgb(255 230 0 / 22%) 0%, transparent 60%),
+    linear-gradient(180deg, #14183d 0%, #1f2563 55%, #0d102b 100%);
+
+  @include theme-chip(#ffe600, #2d3277, #ffe600);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      repeating-linear-gradient(90deg, rgb(255 230 0 / 35%) 0 14px, transparent 14px 28px) 0 22% / 100% 3px no-repeat,
+      repeating-linear-gradient(90deg, rgb(52 131 250 / 40%) 0 14px, transparent 14px 28px) 0 78% / 100% 3px no-repeat;
+    animation: envio 2.5s linear infinite;
+  }
+}
+
+@keyframes envio {
+  from {
+    background-position: 0 22%, 0 78%;
+  }
+
+  to {
+    background-position: 28px 22%, -28px 78%;
+  }
+}
+
+// Harry Potter: noche en el castillo con velas flotando
+.wheel-page[data-palette='harryPotter'] {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgb(233 161 26 / 12%) 0%, transparent 70%),
+    radial-gradient(circle, rgb(255 255 255 / 6%) 1px, transparent 1.5px) 0 0 / 40px 40px,
+    linear-gradient(180deg, #0a0d1f 0%, #141a3a 55%, #07091a 100%);
+
+  @include theme-chip(#e9a11a, #f5d58a, rgb(20 22 48 / 94%), "Georgia, 'Times New Roman', serif");
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(9px 15px at 50% 60%, #fff3c4 20%, #ffb84d 45%, transparent 65%),
+      linear-gradient(#efe6d0, #c9bba0);
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 10px #ffb84d);
+  }
+
+  &::before {
+    background-size: 22px 26px, 14px 64px;
+    background-position: 8% 18%, calc(8% + 1px) calc(18% + 24px);
+    animation: candle-float 4s ease-in-out infinite;
+  }
+
+  &::after {
+    background-size: 22px 26px, 14px 56px;
+    background-position: 92% 26%, calc(92% + 1px) calc(26% + 24px);
+    animation: candle-float 5s ease-in-out infinite reverse;
+  }
+}
+
+@keyframes candle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+// Game of Thrones: frío del norte con ceniza y nieve cayendo
+.wheel-page[data-palette='got'] {
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 90%, rgb(155 17 30 / 20%) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 50% at 20% 20%, rgb(168 200 232 / 14%) 0%, transparent 70%),
+    linear-gradient(180deg, #0b0f14 0%, #18202a 55%, #07090c 100%);
+
+  @include theme-chip(#a8c8e8, #e6eef6, rgb(24 32 42 / 94%), "Georgia, 'Times New Roman', serif");
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 30px 50px, #dbe8f5 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 180px 130px, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 280px 30px, #cfd8e3 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 100px 220px, #fff 50%, transparent 51%);
+    background-size: 340px 260px;
+    animation: snow-fall-far 14s linear infinite;
+    opacity: 0.7;
+  }
+}
+
+// Claude: cálido, crema y terracota
+.wheel-page[data-palette='claude'] {
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 40%, rgb(217 119 87 / 22%) 0%, transparent 60%),
+    radial-gradient(circle, rgb(232 219 197 / 6%) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #1a1915 0%, #262420 55%, #12110e 100%);
+
+  @include theme-chip(#d97757, #f4ece1, rgb(38 36 32 / 94%));
+}
+
+// Equipos de fútbol: césped rayado y focos del estadio
+.wheel-page[data-palette='footballTeams'] {
+  background:
+    radial-gradient(ellipse 25% 20% at 10% 0%, rgb(255 255 255 / 25%) 0%, transparent 70%),
+    radial-gradient(ellipse 25% 20% at 90% 0%, rgb(255 255 255 / 25%) 0%, transparent 70%),
+    repeating-linear-gradient(90deg, #14532d 0 8vw, #166534 8vw 16vw);
+
+  @include theme-chip(#ffffff, #ffffff, rgb(15 60 35 / 94%));
+
+  // Líneas de la cancha
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34vh;
+    height: 34vh;
+    margin: -17vh 0 0 -17vh;
+    border: 3px solid rgb(255 255 255 / 35%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    background: rgb(255 255 255 / 35%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.wheel-page[data-palette='navidad'] {
+  background:
+    radial-gradient(ellipse 120% 85% at 30% 35%,
+      rgb(46 139 87 / 22%) 0%,
+      transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 100%,
+      rgb(200 16 46 / 18%) 0%,
+      transparent 70%),
+    linear-gradient(180deg, #06121f 0%, #0b2030 45%, #050b14 100%);
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #b3122b;
+    color: #fff4e0;
+    background: rgb(20 60 38 / 92%);
+  }
+
+  // Nieve cayendo (tres capas a distinta velocidad)
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+      radial-gradient(3px 3px at 120px 80px, rgb(255 255 255 / 85%) 50%, transparent 51%),
+      radial-gradient(2px 2px at 200px 150px, #fff 50%, transparent 51%),
+      radial-gradient(4px 4px at 60px 190px, rgb(255 255 255 / 70%) 50%, transparent 51%),
+      radial-gradient(2px 2px at 260px 40px, #fff 50%, transparent 51%),
+      radial-gradient(3px 3px at 300px 220px, rgb(255 255 255 / 80%) 50%, transparent 51%);
+    background-size: 320px 260px;
+    animation: snow-fall-near 7s linear infinite;
+    opacity: 0.75;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      radial-gradient(5px 5px at 40px 60px, rgb(255 255 255 / 55%) 50%, transparent 51%),
+      radial-gradient(4px 4px at 180px 140px, rgb(255 255 255 / 45%) 50%, transparent 51%),
+      radial-gradient(6px 6px at 330px 30px, rgb(255 255 255 / 40%) 50%, transparent 51%);
+    background-size: 420px 300px;
+    animation: snow-fall-far 12s linear infinite;
+    filter: blur(1px);
+  }
+}
+
+@keyframes shirt-off {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+
+  35% {
+    clip-path: inset(0 0 8% 0);
+    transform: translateY(-8%) scaleX(0.97);
+  }
+
+  75% {
+    clip-path: inset(0 0 30% 0);
+    transform: translateY(-40%) scaleX(0.9);
+    opacity: 1;
+  }
+
+  100% {
+    clip-path: inset(0 0 45% 0);
+    transform: translateY(-75%) scaleX(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes rocket-hover {
+  0%,
+  100% {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-50%) translateX(6px);
+  }
+}
+
+@keyframes snow-fall-near {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 30px 260px;
+  }
+}
+
+@keyframes snow-fall-far {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -20px 300px;
+  }
+}
+
+// ---------- Superhéroes ----------
+.wheel-page[data-palette='superheroe'] {
+
+  // el contenido va por encima de los adornos del fondo
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 9%) 2px, transparent 2.6px) 0 0 / 18px 18px,
+    radial-gradient(ellipse 90% 70% at 30% 40%, rgb(255 214 10 / 16%) 0%, transparent 60%),
+    linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #0b0f2a 100%);
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border: 3px solid #111;
+    color: #111;
+    background: #ffd60a;
+    box-shadow: 4px 4px 0 #e63946;
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    -webkit-text-stroke: 3px #111;
+    opacity: 0.85;
+    animation: comic-pop 2.8s ease-in-out infinite;
+  }
+
+  &::before {
+    content: '¡POW!';
+    left: 4%;
+    top: 22%;
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+    color: #ffd60a;
+    --tilt: -14deg;
+    transform: rotate(var(--tilt));
+  }
+
+  &::after {
+    content: '¡ZAS!';
+    right: 5%;
+    bottom: 12%;
+    font-size: clamp(2.2rem, 6vw, 5.5rem);
+    color: #e63946;
+    --tilt: 10deg;
+    transform: rotate(var(--tilt));
+    animation-delay: 1.4s;
+  }
+}
+
+@keyframes comic-pop {
+  0%,
+  100% {
+    transform: rotate(var(--tilt)) scale(1);
+  }
+
+  50% {
+    transform: rotate(var(--tilt)) scale(1.12);
+  }
+}
+
+// ---------- Espacial ----------
+.wheel-page[data-palette='espacial'] {
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 25%, rgb(114 9 183 / 35%) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 35% at 85% 75%, rgb(247 37 133 / 22%) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 60% 10%, rgb(67 97 238 / 20%) 0%, transparent 70%),
+    linear-gradient(180deg, #03040f 0%, #070b24 50%, #02030a 100%);
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #4cc9f0;
+    color: #e0f7ff;
+    background: rgb(10 14 40 / 90%);
+    box-shadow: 0 0 14px rgb(76 201 240 / 45%);
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::before {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 140px 90px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 230px 40px, #cfe9ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 80px 170px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 300px 210px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 190px 250px, #ffd6f0 50%, transparent 51%);
+    background-size: 340px 280px;
+    animation: stars-drift 90s linear infinite;
+  }
+
+  &::after {
+    background-image:
+      radial-gradient(2.5px 2.5px at 60px 80px, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 380px 260px, #bfe7ff 50%, transparent 51%),
+      radial-gradient(2.5px 2.5px at 250px 400px, #fff 50%, transparent 51%);
+    background-size: 520px 460px;
+    animation: stars-twinkle 3.5s ease-in-out infinite;
+  }
+}
+
+@keyframes stars-drift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -340px 0;
+  }
+}
+
+@keyframes stars-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+// ---------- Piratas ----------
+.wheel-page[data-palette='piratas'] {
+
+  // el contenido va por encima de los adornos del fondo
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+  background:
+    radial-gradient(circle at 86% 14%, #fff7d6 0 34px, rgb(255 247 214 / 25%) 36px, transparent 90px),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgb(42 111 111 / 35%) 0%, transparent 70%),
+    linear-gradient(180deg, #08131f 0%, #0d2235 55%, #0f3346 100%);
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #c9a227;
+    color: #f3e3b5;
+    background: rgb(61 40 23 / 94%);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  // Olas
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18vh;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 50% 0, transparent 28px, rgb(31 77 96 / 85%) 29px) 0 0 / 80px 40px repeat-x,
+      linear-gradient(180deg, transparent 38px, rgb(31 77 96 / 85%) 39px);
+    animation: waves 6s linear infinite;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12vh;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 50% 0, transparent 24px, rgb(18 52 70 / 95%) 25px) 0 0 / 64px 32px repeat-x,
+      linear-gradient(180deg, transparent 30px, rgb(18 52 70 / 95%) 31px);
+    animation: waves-back 9s linear infinite;
+  }
+}
+
+@keyframes waves {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 80px 0, 0 0;
+  }
+}
+
+@keyframes waves-back {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: -64px 0, 0 0;
+  }
+}
+
+// ---------- Asado ----------
+.wheel-page[data-palette='asado'] {
+  background:
+    radial-gradient(ellipse 90% 35% at 50% 105%, rgb(249 115 22 / 45%) 0%, rgb(185 28 28 / 20%) 45%, transparent 75%),
+    radial-gradient(ellipse 80% 60% at 30% 40%, rgb(120 53 15 / 22%) 0%, transparent 60%),
+    linear-gradient(180deg, #0c0a09 0%, #1c1917 60%, #2a1208 100%);
+
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #ea580c;
+    color: #ffedd5;
+    background: rgb(41 37 36 / 94%);
+    box-shadow: 0 0 14px rgb(234 88 12 / 40%);
+  }
+
+  // Chispas que suben de las brasas
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 40px 200px, #fdba74 50%, transparent 51%),
+      radial-gradient(3px 3px at 150px 120px, #fb923c 50%, transparent 51%),
+      radial-gradient(2px 2px at 260px 240px, #fed7aa 50%, transparent 51%),
+      radial-gradient(2.5px 2.5px at 330px 60px, #f97316 50%, transparent 51%);
+    background-size: 380px 280px;
+    animation: sparks-rise 6s linear infinite;
+    mask-image: linear-gradient(to top, black 0%, transparent 85%);
+  }
+}
+
+@keyframes sparks-rise {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 30px -280px;
+  }
+}
+
+// ---------- Año Nuevo ----------
+.wheel-page[data-palette='anioNuevo'] {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgb(212 175 55 / 14%) 0%, transparent 70%),
+    linear-gradient(180deg, #05060d 0%, #0b1024 55%, #04050b 100%);
+
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #d4af37;
+    color: #f5d76e;
+    background: rgb(10 10 14 / 94%);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  // Fuegos artificiales
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      repeating-conic-gradient(from 0deg, var(--fw) 0deg 3deg, transparent 3deg 15deg);
+    mask-image: radial-gradient(circle, transparent 18%, black 22%, black 48%, transparent 50%);
+    animation: firework 2.6s ease-out infinite;
+  }
+
+  &::before {
+    --fw: #f5d76e;
+    left: 6%;
+    top: 12%;
+  }
+
+  &::after {
+    --fw: #f472b6;
+    right: 7%;
+    bottom: 14%;
+    animation-delay: 1.3s;
+  }
+}
+
+@keyframes firework {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  80% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+// ---------- Gaucho ----------
+.wheel-page[data-palette='gaucho'] {
+  background:
+    radial-gradient(circle at 78% 72%, #ffe7a3 0 46px, rgb(255 200 90 / 40%) 50px, transparent 150px),
+    linear-gradient(180deg, #1e2a4a 0%, #6b3a5c 35%, #e0703a 68%, #f6b04a 82%, #3b2a14 82.5%, #22180b 100%);
+
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #d6b88a;
+    color: #f5e6c8;
+    background: rgb(63 42 20 / 94%);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  // Pastos de la pampa
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 17%;
+    height: 34px;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 14px 30px at 50% 100%, #2b1d0c 60%, transparent 62%) 0 0 / 26px 34px repeat-x,
+      radial-gradient(ellipse 10px 22px at 50% 100%, #3b2a14 60%, transparent 62%) 13px 8px / 26px 26px repeat-x;
+    animation: grass-sway 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes grass-sway {
+  from {
+    background-position: 0 0, 13px 8px;
+  }
+
+  to {
+    background-position: 6px 0, 19px 8px;
+  }
+}
+
+// ---------- Realeza ----------
+.wheel-page[data-palette='realeza'] {
+  background:
+    radial-gradient(circle, rgb(212 175 55 / 10%) 3px, transparent 3.5px) 0 0 / 34px 34px,
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgb(185 28 28 / 35%) 0%, transparent 70%),
+    linear-gradient(180deg, #2a0508 0%, #4a0a12 50%, #1a0204 100%);
+
+  .wheel-page__layout {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wheel-page__title,
+  .wheel-page__clock {
+    border-color: #d4af37;
+    color: #f5d76e;
+    background: rgb(69 10 10 / 94%);
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.06em;
+  }
+
+  // Rayos de luz girando detrás de la rueda
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 160vmax;
+    height: 160vmax;
+    margin: -80vmax 0 0 -80vmax;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-conic-gradient(from 0deg, rgb(245 215 110 / 7%) 0deg 6deg, transparent 6deg 18deg);
+    animation: royal-rays 60s linear infinite;
+  }
+}
+
+@keyframes royal-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .wheel-canvas-wrapper {
   position: relative;
   display: flex;
@@ -414,6 +1173,75 @@ $wheel-glow: rgb(74 158 255 / 15%);
       height: calc(56px * var(--pointer-scale, 1));
       right: calc(-62px * var(--pointer-scale, 1));
       transform: translateY(calc(-50% + 8px * var(--pointer-scale, 1))) rotate(0deg);
+    }
+  }
+
+  &--rayo {
+    width: calc(120px * var(--pointer-scale, 1));
+    height: calc(120px * var(--pointer-scale, 1));
+    right: calc(-96px * var(--pointer-scale, 1));
+    transform: translateY(-50%) rotate(72deg);
+
+    @media (width <=768px) {
+      width: calc(56px * var(--pointer-scale, 1));
+      height: calc(56px * var(--pointer-scale, 1));
+      right: calc(-50px * var(--pointer-scale, 1));
+    }
+  }
+
+  &--cohete {
+    width: calc(170px * var(--pointer-scale, 1));
+    height: calc(170px * var(--pointer-scale, 1));
+    right: calc(-150px * var(--pointer-scale, 1));
+    transform: translateY(-50%) rotate(0deg);
+    animation: rocket-hover 1.6s ease-in-out infinite;
+
+    @media (width <=768px) {
+      width: calc(64px * var(--pointer-scale, 1));
+      height: calc(64px * var(--pointer-scale, 1));
+      right: calc(-58px * var(--pointer-scale, 1));
+    }
+  }
+
+  &--espada {
+    width: calc(190px * var(--pointer-scale, 1));
+    height: calc(190px * var(--pointer-scale, 1));
+    right: calc(-178px * var(--pointer-scale, 1));
+    transform: translateY(-50%) rotate(0deg);
+
+    @media (width <=768px) {
+      width: calc(70px * var(--pointer-scale, 1));
+      height: calc(70px * var(--pointer-scale, 1));
+      right: calc(-66px * var(--pointer-scale, 1));
+    }
+  }
+
+  &--pinza,
+  &--copa,
+  &--mate,
+  &--cetro {
+    width: calc(170px * var(--pointer-scale, 1));
+    height: calc(170px * var(--pointer-scale, 1));
+    right: calc(-158px * var(--pointer-scale, 1));
+    transform: translateY(-50%) rotate(0deg);
+
+    @media (width <=768px) {
+      width: calc(64px * var(--pointer-scale, 1));
+      height: calc(64px * var(--pointer-scale, 1));
+      right: calc(-60px * var(--pointer-scale, 1));
+    }
+  }
+
+  &--navidad {
+    width: calc(150px * var(--pointer-scale, 1));
+    height: calc(150px * var(--pointer-scale, 1));
+    right: calc(-122px * var(--pointer-scale, 1));
+    transform: translateY(-50%) rotate(90deg);
+
+    @media (width <=768px) {
+      width: calc(60px * var(--pointer-scale, 1));
+      height: calc(60px * var(--pointer-scale, 1));
+      right: calc(-58px * var(--pointer-scale, 1));
     }
   }
 
@@ -883,6 +1711,27 @@ $wheel-glow: rgb(74 158 255 / 15%);
 
   &__hero &__photo {
     height: clamp(160px, 45vh, 550px);
+  }
+
+  // Avatar armado (cara + traje en SVG): mantiene la proporción del lienzo
+  &__photo--costume {
+    display: block;
+    aspect-ratio: 460 / 620;
+    overflow: visible;
+  }
+
+  // Cambio de camiseta (Boca → River): la de Boca se levanta y se va
+  &__photo-stack {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  &__photo--shirt-off {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    animation: shirt-off 1.3s ease-in-out forwards;
   }
 
   &__name {

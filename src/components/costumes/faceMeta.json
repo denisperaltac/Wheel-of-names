@@ -1,0 +1,62 @@
+{
+  "Chamo": {
+    "top": 171,
+    "left": 105,
+    "right": 289,
+    "eyeY": 318
+  },
+  "Exequi": {
+    "top": 158,
+    "left": 102,
+    "right": 315,
+    "eyeY": 318
+  },
+  "Fran": {
+    "top": 173,
+    "left": 88,
+    "right": 300,
+    "eyeY": 335
+  },
+  "Gio": {
+    "top": 160,
+    "left": 91,
+    "right": 301,
+    "eyeY": 324
+  },
+  "Ivan": {
+    "top": 146,
+    "left": 109,
+    "right": 298,
+    "eyeY": 311
+  },
+  "Jose": {
+    "top": 201,
+    "left": 96,
+    "right": 293,
+    "eyeY": 334
+  },
+  "JoseOld": {
+    "top": 188,
+    "left": 104,
+    "right": 305,
+    "eyeY": 310
+  },
+  "Juanma": {
+    "top": 153,
+    "left": 107,
+    "right": 309,
+    "eyeY": 319
+  },
+  "Marian": {
+    "top": 144,
+    "left": 83,
+    "right": 295,
+    "eyeY": 316
+  },
+  "Pelu": {
+    "top": 166,
+    "left": 80,
+    "right": 307,
+    "eyeY": 308
+  }
+}

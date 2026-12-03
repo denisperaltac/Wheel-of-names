@@ -39,6 +39,82 @@ const lighten = (hex, amount) => {
   return `rgb(${r},${g},${b})`;
 };
 
+
+// Aros decorativos de las ruedas clásicas
+const RIMS = {
+  albiceleste: { kind: 'stripes', colors: ['#75aadb', '#ffffff'], count: 40, width: 10, border: 'rgba(255,255,255,0.9)' },
+  banda: { kind: 'solid', color: '#f7f7f7', inner: '#d00027', outer: '#111', width: 10, border: '#111' },
+  meli: { kind: 'dots', color: '#ffe600', dot: '#2d3277', count: 24, width: 10, border: 'rgba(45,50,119,0.55)' },
+  magia: { kind: 'sparkles', color: '#1a1530', dot: '#e9a11a', count: 16, width: 10, border: 'rgba(233,161,26,0.7)' },
+  hierro: { kind: 'rivets', color: '#6b7280', dot: '#d1d5db', count: 20, width: 11, border: '#111' },
+  claude: { kind: 'dashes', color: '#e8dbc5', dot: '#d97757', count: 32, width: 8, border: 'rgba(232,219,197,0.9)' },
+  cancha: { kind: 'solid', color: '#1e7a3e', inner: '#ffffff', outer: '#0f4d26', width: 10, border: 'rgba(255,255,255,0.9)' },
+};
+
+const drawRim = (ctx, rim, cx, cy, radius, scale) => {
+  const r = radius + 8 * scale;
+  if (rim.kind === 'stripes') {
+    for (let i = 0; i < rim.count; i += 1) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, (i / rim.count) * 2 * Math.PI, ((i + 1) / rim.count) * 2 * Math.PI);
+      ctx.strokeStyle = rim.colors[i % rim.colors.length];
+      ctx.lineWidth = rim.width * scale;
+      ctx.stroke();
+    }
+    return;
+  }
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+  ctx.strokeStyle = rim.color;
+  ctx.lineWidth = rim.width * scale;
+  ctx.stroke();
+  if (rim.inner) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - (rim.width / 2 - 1.5) * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = rim.inner;
+    ctx.lineWidth = 3 * scale;
+    ctx.stroke();
+  }
+  if (rim.outer) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + (rim.width / 2) * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = rim.outer;
+    ctx.lineWidth = 2 * scale;
+    ctx.stroke();
+  }
+  if (!rim.count) return;
+  for (let i = 0; i < rim.count; i += 1) {
+    const a = (i / rim.count) * 2 * Math.PI;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    ctx.fillStyle = rim.dot;
+    if (rim.kind === 'sparkles') {
+      const k = (i % 2 === 0 ? 5 : 3.2) * scale;
+      ctx.beginPath();
+      ctx.moveTo(x, y - k);
+      ctx.lineTo(x + k * 0.3, y - k * 0.3);
+      ctx.lineTo(x + k, y);
+      ctx.lineTo(x + k * 0.3, y + k * 0.3);
+      ctx.lineTo(x, y + k);
+      ctx.lineTo(x - k * 0.3, y + k * 0.3);
+      ctx.lineTo(x - k, y);
+      ctx.lineTo(x - k * 0.3, y - k * 0.3);
+      ctx.closePath();
+      ctx.fill();
+    } else if (rim.kind === 'dashes') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(a + Math.PI / 2);
+      ctx.fillRect(-3 * scale, -1.5 * scale, 6 * scale, 3 * scale);
+      ctx.restore();
+    } else {
+      ctx.beginPath();
+      ctx.arc(x, y, (rim.kind === 'rivets' ? 2.4 : 2.8) * scale, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+};
+
 const drawWheel = (
   ctx,
   names,
@@ -76,6 +152,133 @@ const drawWheel = (
     ctx.stroke();
   }
 
+  if (wheelStyle === 'navidad') {
+    // Anillo de bastón de caramelo alrededor de la rueda
+    const ringR = radius + 8 * scale;
+    const stripes = 56;
+    for (let i = 0; i < stripes; i += 1) {
+      const a0 = (i / stripes) * 2 * Math.PI;
+      const a1 = ((i + 1) / stripes) * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.arc(cx, cy, ringR, a0, a1);
+      ctx.strokeStyle = i % 2 === 0 ? '#d1172e' : '#fbfbfb';
+      ctx.lineWidth = 10 * scale;
+      ctx.stroke();
+    }
+  }
+
+  if (RIMS[wheelStyle]) {
+    drawRim(ctx, RIMS[wheelStyle], cx, cy, radius, scale);
+  }
+
+  if (wheelStyle === 'pirate') {
+    // Aro de madera del timón con sus manijas
+    const handles = 8;
+    for (let i = 0; i < handles; i += 1) {
+      const a = (i / handles) * 2 * Math.PI + Math.PI / handles;
+      ctx.save();
+      ctx.translate(cx + Math.cos(a) * (radius + 9 * scale), cy + Math.sin(a) * (radius + 9 * scale));
+      ctx.rotate(a);
+      ctx.fillStyle = '#6b4423';
+      ctx.strokeStyle = '#2b1a0c';
+      ctx.lineWidth = 1.5 * scale;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 6 * scale, 4.5 * scale, 0, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 6 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#7a4d26';
+    ctx.lineWidth = 9 * scale;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 6 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'rgba(255, 220, 160, 0.25)';
+    ctx.lineWidth = 2 * scale;
+    ctx.stroke();
+  }
+
+  if (wheelStyle === 'asado') {
+    // Aro de parrilla de hierro con remaches
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 8 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#3f3f46';
+    ctx.lineWidth = 10 * scale;
+    ctx.stroke();
+    for (let i = 0; i < 24; i += 1) {
+      const a = (i / 24) * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * (radius + 8 * scale), cy + Math.sin(a) * (radius + 8 * scale), 2.2 * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = '#a1a1aa';
+      ctx.fill();
+    }
+    ctx.save();
+    ctx.shadowColor = '#f97316';
+    ctx.shadowBlur = 22 * scale;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 13 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
+    ctx.lineWidth = 2 * scale;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (wheelStyle === 'gala' || wheelStyle === 'royal') {
+    const goldGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+    goldGrad.addColorStop(0, '#fff1b8');
+    goldGrad.addColorStop(0.5, '#b8860b');
+    goldGrad.addColorStop(1, '#fff1b8');
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 8 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = goldGrad;
+    ctx.lineWidth = 10 * scale;
+    ctx.stroke();
+  }
+
+  if (wheelStyle === 'cuero') {
+    // Borde de cuero con costura
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 8 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#6b4226';
+    ctx.lineWidth = 11 * scale;
+    ctx.stroke();
+    ctx.save();
+    ctx.setLineDash([6 * scale, 5 * scale]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 8 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#f1dfb8';
+    ctx.lineWidth = 1.8 * scale;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (wheelStyle === 'comic') {
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 7 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#ffd60a';
+    ctx.lineWidth = 8 * scale;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 11 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 3 * scale;
+    ctx.stroke();
+  }
+
+  if (wheelStyle === 'space') {
+    ctx.save();
+    ctx.shadowColor = '#4cc9f0';
+    ctx.shadowBlur = 18 * scale;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 7 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'rgba(76, 201, 240, 0.9)';
+    ctx.lineWidth = 3 * scale;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   ctx.beginPath();
   ctx.arc(cx, cy, radius + 4 * scale, 0, 2 * Math.PI);
   ctx.strokeStyle =
@@ -109,6 +312,38 @@ const drawWheel = (
     if (isVegas) {
       ctx.strokeStyle = '#d4b15a';
       ctx.lineWidth = 2.2 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'navidad') {
+      ctx.strokeStyle = 'rgba(255, 250, 240, 0.85)';
+      ctx.lineWidth = 2 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'comic') {
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 4 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'pirate') {
+      ctx.strokeStyle = '#2b1a0c';
+      ctx.lineWidth = 3 * scale;
+      ctx.stroke();
+    } else if (RIMS[wheelStyle]) {
+      ctx.strokeStyle = RIMS[wheelStyle].border;
+      ctx.lineWidth = 2.2 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'asado') {
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 3 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'gala' || wheelStyle === 'royal') {
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2.2 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'cuero') {
+      ctx.strokeStyle = '#3f2a14';
+      ctx.lineWidth = 2.5 * scale;
+      ctx.stroke();
+    } else if (wheelStyle === 'space') {
+      ctx.strokeStyle = 'rgba(190, 230, 255, 0.35)';
+      ctx.lineWidth = 1.5 * scale;
       ctx.stroke();
     }
 
@@ -199,6 +434,101 @@ const drawWheel = (
     }
     ctx.restore();
   });
+
+  if (wheelStyle === 'navidad') {
+    // Lucecitas de colores sobre el anillo
+    const bulbs = 18;
+    const colors = ['#ffd84d', '#4fd1ff', '#ff5a5a', '#7dff8a'];
+    for (let i = 0; i < bulbs; i += 1) {
+      const a = (i / bulbs) * 2 * Math.PI;
+      const bx = cx + Math.cos(a) * (radius + 8 * scale);
+      const by = cy + Math.sin(a) * (radius + 8 * scale);
+      ctx.save();
+      ctx.shadowColor = colors[i % colors.length];
+      ctx.shadowBlur = 12 * scale;
+      ctx.beginPath();
+      ctx.arc(bx, by, 5.5 * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  if (wheelStyle === 'vegas') {
+    // Lamparitas de marquesina de casino
+    for (let i = 0; i < 28; i += 1) {
+      const a = (i / 28) * 2 * Math.PI;
+      const bx = cx + Math.cos(a) * (radius + 8 * scale);
+      const by = cy + Math.sin(a) * (radius + 8 * scale);
+      ctx.save();
+      ctx.shadowColor = '#ffd77a';
+      ctx.shadowBlur = 10 * scale;
+      ctx.beginPath();
+      ctx.arc(bx, by, 3.6 * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = i % 2 === 0 ? '#fff4cf' : '#f5c451';
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  if (wheelStyle === 'royal' || wheelStyle === 'cuero') {
+    // Gemas (realeza) o monedas de plata de la rastra (gaucho) sobre el borde
+    const n = wheelStyle === 'royal' ? 12 : 16;
+    const gems = ['#dc2626', '#2563eb', '#16a34a', '#f8f5ee'];
+    for (let i = 0; i < n; i += 1) {
+      const a = (i / n) * 2 * Math.PI;
+      const gx = cx + Math.cos(a) * (radius + 8 * scale);
+      const gy = cy + Math.sin(a) * (radius + 8 * scale);
+      const g = ctx.createRadialGradient(gx - 1.5 * scale, gy - 1.5 * scale, 0, gx, gy, 6 * scale);
+      if (wheelStyle === 'royal') {
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.35, gems[i % gems.length]);
+        g.addColorStop(1, '#111');
+      } else {
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.5, '#cbd5e1');
+        g.addColorStop(1, '#475569');
+      }
+      ctx.beginPath();
+      ctx.arc(gx, gy, (wheelStyle === 'royal' ? 5.5 : 4.5) * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+  }
+
+  if (wheelStyle === 'gala') {
+    // Destellos dorados
+    for (let i = 0; i < 14; i += 1) {
+      const a = (i / 14) * 2 * Math.PI + 0.1;
+      const sx = cx + Math.cos(a) * (radius + 8 * scale);
+      const sy = cy + Math.sin(a) * (radius + 8 * scale);
+      const k = (i % 2 === 0 ? 7 : 4.5) * scale;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - k);
+      ctx.lineTo(sx + k * 0.25, sy - k * 0.25);
+      ctx.lineTo(sx + k, sy);
+      ctx.lineTo(sx + k * 0.25, sy + k * 0.25);
+      ctx.lineTo(sx, sy + k);
+      ctx.lineTo(sx - k * 0.25, sy + k * 0.25);
+      ctx.lineTo(sx - k, sy);
+      ctx.lineTo(sx - k * 0.25, sy - k * 0.25);
+      ctx.closePath();
+      ctx.fillStyle = '#fff7d1';
+      ctx.fill();
+    }
+  }
+
+  if (wheelStyle === 'space') {
+    // Estrellitas sobre el borde
+    for (let i = 0; i < 26; i += 1) {
+      const a = (i / 26) * 2 * Math.PI + ((i * 37) % 11) / 30;
+      const rr = radius + (4 + ((i * 53) % 9)) * scale;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, (0.8 + ((i * 17) % 3) * 0.6) * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fill();
+    }
+  }
 
   if (!skipHub) {
     const hubRadius = wheelStyle === 'vegas' ? 28 * scale : 22 * scale;
