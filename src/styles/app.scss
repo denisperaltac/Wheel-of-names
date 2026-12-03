@@ -1834,6 +1834,19 @@ $wheel-glow: rgb(74 158 255 / 15%);
     margin-top: 0;
   }
 
+  // Botón para sumar tiempo extra al reloj (dentro de las acciones para ganarle a &__btn)
+  &__actions &__btn--extra {
+    font-variant-numeric: tabular-nums;
+    color: #2ecc71;
+    border-color: rgb(46 204 113 / 45%);
+
+    &:hover {
+      color: #fff;
+      background: rgb(46 204 113 / 18%);
+      border-color: #2ecc71;
+    }
+  }
+
   &__btn {
     padding: clamp(0.5rem, 1vh, 0.9rem) clamp(1.2rem, 2.5vw, 2.5rem);
     border: 1px solid $border-panel;

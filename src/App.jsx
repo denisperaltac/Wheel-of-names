@@ -492,7 +492,9 @@ const WheelOfNames = () => {
             ? formatGotDisplayName(resolveDriverName(winner), winnerBadge)
             : winner && isHarryPotterWheel && winnerBadge
               ? `${winner} ${winnerBadge.name}`
-              : winner
+              : winner && paletteId === 'superheroe'
+                ? `Super ${winner}`
+                : winner
         }
         winnerImage={
           winner
