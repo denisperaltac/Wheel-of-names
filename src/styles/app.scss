@@ -1176,8 +1176,7 @@ $wheel-glow: rgb(74 158 255 / 15%);
   }
 
   &--champagne,
-  &--trinche,
-  &--season {
+  &--trinche {
     width: calc(230px * var(--pointer-scale, 1));
     height: calc(230px * var(--pointer-scale, 1));
     right: calc(-212px * var(--pointer-scale, 1));
@@ -1187,6 +1186,19 @@ $wheel-glow: rgb(74 158 255 / 15%);
       width: calc(110px * var(--pointer-scale, 1));
       height: calc(110px * var(--pointer-scale, 1));
       right: calc(-100px * var(--pointer-scale, 1));
+    }
+  }
+
+  &--season {
+    width: calc(160px * var(--pointer-scale, 1));
+    height: calc(160px * var(--pointer-scale, 1));
+    right: calc(-144px * var(--pointer-scale, 1));
+    transform: translateY(-50%);
+
+    @media (width <=768px) {
+      width: calc(90px * var(--pointer-scale, 1));
+      height: calc(90px * var(--pointer-scale, 1));
+      right: calc(-80px * var(--pointer-scale, 1));
     }
   }
 
