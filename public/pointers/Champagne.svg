@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bottle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80"/><stop offset="0.45" stop-color="#166534"/><stop offset="1" stop-color="#052e16"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1b8"/><stop offset="0.5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6516"/>
+    </linearGradient>
+  </defs>
+  <!-- botella acostada con el pico hacia la izquierda, que es lo que señala -->
+  <path d="M 8 100 L 28 88 L 76 86 C 92 82 100 68 118 66 L 184 66 Q 196 66 196 78 L 196 122 Q 196 134 184 134 L 118 134 C 100 132 92 118 76 114 L 28 112 Z" fill="url(#bottle)" stroke="#f5d76e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 8 100 L 28 87 L 64 86 L 64 114 L 28 113 Z" fill="url(#gold)" stroke="#6b4e0c" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="122" y="70" width="48" height="60" rx="4" fill="url(#gold)" stroke="#6b4e0c" stroke-width="3"/>
+  <text x="146" y="108" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#3b2a05">27</text>
+  <path d="M 90 82 Q 130 74 188 76" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#fff1b8"><circle cx="14" cy="70" r="6"/><circle cx="34" cy="56" r="4"/><circle cx="18" cy="134" r="5"/><circle cx="42" cy="146" r="3.5"/></g>
+</svg>

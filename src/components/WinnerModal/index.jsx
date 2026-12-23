@@ -4,11 +4,29 @@ import { getCostume } from "../costumes/costumes";
 import { resolveDriverName } from "../drivers";
 
 import { Confetti } from "../Confetti";
+import { TelegramTrack } from "../TelegramTrack";
 import { PumpkinConfetti } from "../PumpkinConfetti";
+import { SpaceBackdrop } from "../SpaceBackdrop";
+import { PirateBackdrop } from "../PirateBackdrop";
+import { GauchoBackdrop } from "../GauchoBackdrop";
+import { XmasBackdrop } from "../XmasBackdrop";
+import { VegasBackdrop } from "../VegasBackdrop";
+import { FootballBackdrop } from "../FootballBackdrop";
+import { MagicBackdrop } from "../MagicBackdrop";
+import { StadiumBackdrop } from "../StadiumBackdrop";
+import { NewYearBackdrop } from "../NewYearBackdrop";
+import { AsadoBackdrop } from "../AsadoBackdrop";
+import { RiverBackdrop } from "../RiverBackdrop";
+import { ThronesBackdrop } from "../ThronesBackdrop";
+import { ClaudeBackdrop } from "../ClaudeBackdrop";
+import { RoyalBackdrop } from "../RoyalBackdrop";
+import { SeasonBackdrop, SEASON_THEMES } from "../SeasonBackdrop";
+import { DeliveryBackdrop } from "../DeliveryBackdrop";
 
 const COUNTDOWN_TOTAL_SECONDS = 150;
 const PROMOTED_THRESHOLD = -60;
 const EXTRA_SECONDS = 30;
+const LESS_SECONDS = 15;
 
 const COUNTDOWN_PALETTE = [
   "#2ecc71",
@@ -64,6 +82,9 @@ const getTelegramProgress = (remainingSeconds) => {
   const elapsed = Math.abs(remainingSeconds);
   return Math.min(elapsed / Math.abs(PROMOTED_THRESHOLD), 1);
 };
+
+// Ruedas con fondo propio en el cartel del ganador
+const THEMED_BOXES = new Set(["espacial", "superheroe", "piratas", "gaucho", "navidad", "meli", "argentina", "harryPotter", "footballTeams", "anioNuevo", "asado", "river", "got", "claude", "realeza", ...SEASON_THEMES]);
 
 const BOCA_NOT_FOUND_NAMES = new Set(["Gio", "Pelu", "Exequi"]);
 
@@ -133,7 +154,7 @@ const WinnerModal = ({
   const countdownColor = getCountdownColor(remainingSeconds);
   const countdownIcon = getCountdownIcon(remainingSeconds);
   const telegramProgress = getTelegramProgress(remainingSeconds);
-  const showTelegram = remainingSeconds < 0 && !promoted;
+  const showTelegram = remainingSeconds < 0 || promoted;
 
   const displayImage =
     winner === "Jose" && remainingSeconds <= 0
@@ -141,10 +162,6 @@ const WinnerModal = ({
       : winnerImage
         ? `/${winnerImage}`
         : null;
-  const promotedElapsed = promoted
-    ? Math.abs(remainingSeconds) - Math.abs(PROMOTED_THRESHOLD)
-    : 0;
-  const showPromotedArrival = promoted && promotedElapsed < 0;
   const houseTheme = winnerBadge?.theme ?? null;
   // Traje: el del escudo que salió (casa / equipo) o, si la rueda no tiene escudos, el de la paleta
   const costume = winnerBadge ? getCostume(winnerBadge.id) : getCostume(themeId);
@@ -158,7 +175,7 @@ const WinnerModal = ({
 
   const closeWithState = (callback) => {
     const isTelegramWalking = remainingSeconds < 0 && !promoted;
-    callback({ telegramWalking: isTelegramWalking, promoted });
+    callback({ telegramWalking: isTelegramWalking, promoted, remainingSeconds });
   };
 
   const handleBoxKeyDown = (e) => {
@@ -169,7 +186,7 @@ const WinnerModal = ({
     <div
       className={`winner-modal__overlay${isVegasTheme ? " winner-modal__overlay--vegas" : ""}`}
     >
-      {isVegasTheme ? (
+      {isVegasTheme || themeId === "halloween" ? (
         <PumpkinConfetti active={!!winner} />
       ) : (
         <Confetti active={!!winner} colors={confettiColors} />
@@ -178,7 +195,7 @@ const WinnerModal = ({
         <Confetti key="promoted" active colors={confettiColors} />
       )}
       <div
-        className={`winner-modal__box${isVegasTheme ? " winner-modal__box--vegas" : ""}`}
+        className={`winner-modal__box${isVegasTheme ? " winner-modal__box--vegas" : ""}${THEMED_BOXES.has(themeId) ? ` winner-modal__box--${themeId}` : ""}`}
         style={
           houseTheme
             ? {
@@ -194,6 +211,24 @@ const WinnerModal = ({
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleBoxKeyDown}
       >
+        {themeId === "espacial" && <SpaceBackdrop />}
+        {themeId === "piratas" && <PirateBackdrop />}
+        {themeId === "gaucho" && <GauchoBackdrop />}
+        {themeId === "navidad" && <XmasBackdrop />}
+        {themeId === "meli" && <DeliveryBackdrop />}
+        {themeId === "argentina" && <FootballBackdrop />}
+        {themeId === "harryPotter" && <MagicBackdrop />}
+        {themeId === "anioNuevo" && <NewYearBackdrop variant="modal" />}
+        {themeId === "asado" && <AsadoBackdrop variant="modal" />}
+        {themeId === "river" && <RiverBackdrop variant="modal" />}
+        {themeId === "got" && <ThronesBackdrop variant="modal" house={winnerBadge?.id} />}
+        {themeId === "claude" && <ClaudeBackdrop variant="modal" />}
+        {themeId === "realeza" && <RoyalBackdrop variant="modal" />}
+        <SeasonBackdrop theme={themeId} variant="modal" />
+        {themeId === "footballTeams" && (
+          <StadiumBackdrop colors={winnerBadge?.theme?.confetti} />
+        )}
+        {isVegasTheme && <VegasBackdrop />}
         {isVegasTheme && (
           <p className="winner-modal__jackpot">JACKPOT WINNER</p>
         )}
@@ -234,7 +269,9 @@ const WinnerModal = ({
                 alt={displayName}
               />
             )}
-            {(winnerBadge?.logo || showBocaNotFound) && (
+            {/* en Harry Potter y equipos el escudo ya va en el traje; el 404 de Boca se mantiene */}
+            {themeId !== "harryPotter" && themeId !== "got" &&
+              (showBocaNotFound || (winnerBadge?.logo && themeId !== "footballTeams")) && (
               <div className="winner-modal__house">
                 {showBocaNotFound ? (
                   <p className="winner-modal__boca-not-found">404 Not Found</p>
@@ -267,45 +304,15 @@ const WinnerModal = ({
           )}
 
           {showTelegram && (
-            <div className="winner-modal__track">
-              <img
-                src="/Telegrama.png"
-                alt="Telegrama"
-                className="winner-modal__track-telegram"
-                style={{
-                  left: `calc(${telegramProgress * 100}% - ${telegramProgress * 108}px + 30px)`,
-                }}
-              />
-              <img
-                src="/Cartero.png"
-                alt="Cartero"
-                className="winner-modal__track-cartero"
-                style={{
-                  left: `calc(${telegramProgress * 100}% - ${telegramProgress * 108}px + 85px)`,
-                }}
-              />
-              <span className="winner-modal__track-house">🏠</span>
-            </div>
+            <TelegramTrack
+              progress={promoted ? 1 : telegramProgress}
+              delivered={promoted}
+              secondsLeft={Math.abs(PROMOTED_THRESHOLD) - Math.abs(remainingSeconds)}
+            />
           )}
 
           {promoted && (
             <div className="winner-modal__promoted">
-              {showPromotedArrival && (
-                <div className="winner-modal__promoted-arrival">
-                  <img
-                    src="/Telegrama.png"
-                    alt="Telegrama"
-                    className="winner-modal__track-telegram winner-modal__track-telegram--arrived"
-                  />
-                  <img
-                    src="/Cartero.png"
-                    alt="Cartero"
-                    className="winner-modal__track-cartero winner-modal__track-cartero--arrived"
-                  />
-                  <span className="winner-modal__track-house">🏠</span>
-                </div>
-              )}
-
               <p className="winner-modal__promoted-text">
                 ¡¡¡Haz sido ascendido a Cliente!!! 🍾🎉
               </p>
@@ -320,6 +327,16 @@ const WinnerModal = ({
           >
             Siguiente
           </button>
+          {!promoted && (
+            <button
+              type="button"
+              className="winner-modal__btn winner-modal__btn--less"
+              onClick={() => setRemainingSeconds((prev) => prev - LESS_SECONDS)}
+              title="Restar 15 segundos al reloj"
+            >
+              −15 seg
+            </button>
+          )}
           {!promoted && (
             <button
               type="button"

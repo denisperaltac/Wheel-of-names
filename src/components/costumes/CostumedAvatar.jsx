@@ -478,13 +478,120 @@ const HERO_VARIANTS = [
 ];
 
 const hashName = (name) => [...(name ?? '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+// Disfraces distintos al clásico (antifaz + inicial), con sus propios colores
+const HERO_STYLES = {
+  night: { suit: '#1e1b4b', cape: '#4c1d95', emblem: '#c4b5fd', belt: '#a78bfa' },
+  speed: { suit: '#c2185b', cape: '#831843', emblem: '#fde047', belt: '#fde047' },
+  archer: { suit: '#166534', cape: '#14532d', emblem: '#d9a441', belt: '#78350f' },
+  warrior: { suit: '#7c2d12', cape: '#b91c1c', emblem: '#fbbf24', belt: '#d97706' },
+  tech: { suit: '#64748b', cape: '#334155', emblem: '#22d3ee', belt: '#0e7490' },
+};
+const HERO_STYLE_BY_FACE = {
+  Jose: 'archer',
+  Marian: 'warrior',
+  Ivan: 'night',
+  Juanma: 'night',
+  Fran: 'speed',
+  Pelu: 'speed',
+  Chamo: 'tech',
+  Exequi: 'tech',
+};
+const baseName = (face) => (face ?? '').replace(/Old$/, '');
+const heroStyle = (face) => HERO_STYLE_BY_FACE[baseName(face)] ?? 'classic';
 const heroColors = (face) =>
-  HERO_VARIANTS[hashName((face ?? '').replace(/Old$/, '')) % HERO_VARIANTS.length];
+  HERO_STYLES[heroStyle(face)] ?? HERO_VARIANTS[hashName(baseName(face)) % HERO_VARIANTS.length];
+
+const HeroEmblem = ({ style, c, initial }) => {
+  if (style === 'warrior') {
+    return (
+      <g>
+        {/* Pectoral y hombreras de bronce */}
+        <path d="M 150 440 Q 230 470 310 440 L 298 560 Q 230 600 162 560 Z" fill="#b45309" stroke="#451a03" strokeWidth="5" strokeLinejoin="round" />
+        <path d="M 40 480 Q 62 404 150 406 Q 148 452 126 480 Q 84 462 40 480 Z M 420 480 Q 398 404 310 406 Q 312 452 334 480 Q 376 462 420 480 Z" fill="#d97706" stroke="#451a03" strokeWidth="5" strokeLinejoin="round" />
+        {/* Escudo redondo */}
+        <circle cx="230" cy="506" r="46" fill="#991b1b" stroke={c.emblem} strokeWidth="9" />
+        <path d="M 230 474 L 239 497 L 263 498 L 244 513 L 251 536 L 230 523 L 209 536 L 216 513 L 197 498 L 221 497 Z" fill={c.emblem} />
+      </g>
+    );
+  }
+  if (style === 'archer') {
+    return (
+      <g>
+        {/* Correa del carcaj cruzada */}
+        <path d="M 118 402 L 330 620" stroke="#78350f" strokeWidth="24" />
+        <circle cx="230" cy="488" r="50" fill="#14532d" stroke={c.emblem} strokeWidth="8" />
+        {/* Flecha en diagonal */}
+        <path d="M 204 514 L 250 468" stroke={c.emblem} strokeWidth="8" strokeLinecap="round" />
+        <path d="M 264 454 L 232 464 L 254 486 Z" fill={c.emblem} />
+        <path d="M 204 514 L 188 512 M 204 514 L 206 530 M 214 504 L 198 502 M 214 504 L 216 520" stroke={c.emblem} strokeWidth="5" strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (style === 'night') {
+    return (
+      <g>
+        <circle cx="230" cy="486" r="48" fill={c.emblem} stroke="#111" strokeWidth="6" />
+        {/* Luna creciente */}
+        <path d="M 240 458 A 30 30 0 1 0 240 514 A 38 38 0 0 1 240 458 Z" fill="#111827" />
+      </g>
+    );
+  }
+  if (style === 'speed') {
+    return (
+      <g>
+        <circle cx="230" cy="488" r="52" fill="#fff" stroke="#111" strokeWidth="6" />
+        <path d="M 248 444 L 204 494 L 228 494 L 212 534 L 258 478 L 233 478 Z" fill={c.emblem} stroke="#111" strokeWidth="4" strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (style === 'tech') {
+    return (
+      <g>
+        <path d="M 230 434 L 278 462 L 278 516 L 230 544 L 182 516 L 182 462 Z" fill="#1e293b" stroke="#cbd5e1" strokeWidth="6" strokeLinejoin="round" />
+        <circle cx="230" cy="489" r="30" fill={c.emblem} opacity="0.35" />
+        <circle cx="230" cy="489" r="18" fill={c.emblem} />
+        <circle cx="230" cy="489" r="8" fill="#ecfeff" />
+        <path d="M 182 489 L 120 489 L 96 530 M 278 489 L 340 489 L 364 530" stroke={c.emblem} strokeWidth="4" fill="none" />
+      </g>
+    );
+  }
+  return (
+    <g>
+      <path d="M 230 430 L 292 452 L 282 506 L 230 548 L 178 506 L 168 452 Z" fill={c.emblem} stroke="#111" strokeWidth="6" strokeLinejoin="round" />
+      <text
+        x="230"
+        y="508"
+        textAnchor="middle"
+        fontFamily="Impact, 'Arial Black', sans-serif"
+        fontWeight="900"
+        fontSize="64"
+        fill={c.letter}
+        stroke="#111"
+        strokeWidth="2"
+      >
+        {initial}
+      </text>
+    </g>
+  );
+};
 
 const HeroBack = ({ face }) => {
   const c = heroColors(face);
   return (
     <g>
+      {/* Carcaj con flechas asomando por el hombro */}
+      {heroStyle(face) === 'archer' && (
+        <g>
+          {[[372, 262], [398, 270], [421, 288]].map(([x, y]) => (
+            <g key={x}>
+              <path d={`M 350 420 L ${x} ${y}`} stroke="#d6b37a" strokeWidth="6" />
+              <path d={`M ${x - 13} ${y + 8} L ${x + 3} ${y - 26} L ${x + 13} ${y + 14} L ${x} ${y + 6} Z`} fill="#dc2626" stroke="#111" strokeWidth="2.5" strokeLinejoin="round" />
+            </g>
+          ))}
+          <path d="M 326 420 L 372 330 L 428 356 L 392 450 Z" fill="#78350f" stroke="#111" strokeWidth="4" strokeLinejoin="round" />
+        </g>
+      )}
       {/* Capa */}
       <path d="M 92 404 C 30 470 0 560 -20 640 L 480 640 C 460 560 430 470 368 404 Z" fill={shade(c.cape, -0.25)} />
       {/* Cuello alto de la capa */}
@@ -529,29 +636,165 @@ const HeroSuit = ({ id, face }) => {
         <rect x="0" y="0" width={VIEW_W} height={VIEW_H} fill={`url(#${id}-side)`} />
       </g>
       <path d={NECKLINE} fill="none" stroke={shade(c.suit, -0.3)} strokeWidth="10" strokeLinecap="round" />
-      {/* Escudo con la inicial */}
-      <path d="M 230 430 L 292 452 L 282 506 L 230 548 L 178 506 L 168 452 Z" fill={c.emblem} stroke="#111" strokeWidth="6" strokeLinejoin="round" />
-      <text
-        x="230"
-        y="508"
-        textAnchor="middle"
-        fontFamily="Impact, 'Arial Black', sans-serif"
-        fontWeight="900"
-        fontSize="64"
-        fill={c.letter}
-        stroke="#111"
-        strokeWidth="2"
-      >
-        {initial}
-      </text>
+      {/* Escudo del pecho */}
+      <HeroEmblem style={heroStyle(face)} c={c} initial={initial} />
     </g>
   );
 };
 
-const HeroMask = ({ face }) => {
+// Capucha con orejas en punta: tapa de la nariz para arriba
+const NightCowl = ({ face }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, r, top, w, cx } = b;
+  const [, eyeLine] = faceToView(0, FACE_META[face].eyeY);
+  const eye = eyeLine + 9;
+  const ex = w * 0.23;
+  const nose = eye + w * 0.2;
+  const eyeHole = (side) => {
+    const x = cx + side * ex;
+    return `M ${x - side * w * 0.18} ${eye + w * 0.04}
+      Q ${x - side * w * 0.06} ${eye - w * 0.15} ${x + side * w * 0.19} ${eye - w * 0.13}
+      Q ${x + side * w * 0.13} ${eye + w * 0.17} ${x - side * w * 0.18} ${eye + w * 0.04} Z`;
+  };
+  const cowl = `M ${l - 8} ${nose + w * 0.12}
+    C ${l - 20} ${eye - w * 0.3} ${l - 10} ${top + w * 0.1} ${l + w * 0.08} ${top + w * 0.06}
+    L ${l + w * 0.04} ${top - w * 0.42}
+    L ${l + w * 0.3} ${top - w * 0.07}
+    Q ${cx} ${top - w * 0.16} ${r - w * 0.3} ${top - w * 0.07}
+    L ${r - w * 0.04} ${top - w * 0.42}
+    L ${r - w * 0.08} ${top + w * 0.06}
+    C ${r + 10} ${top + w * 0.1} ${r + 20} ${eye - w * 0.3} ${r + 8} ${nose + w * 0.12}
+    L ${r - w * 0.12} ${nose - w * 0.02}
+    L ${cx + w * 0.1} ${nose}
+    L ${cx} ${nose - w * 0.1}
+    L ${cx - w * 0.1} ${nose}
+    L ${l + w * 0.12} ${nose - w * 0.02} Z`;
+  return (
+    <g>
+      <path d={`${cowl} ${eyeHole(-1)} ${eyeHole(1)}`} fill="#111827" fillRule="evenodd" stroke="#000" strokeWidth="3" strokeLinejoin="round" />
+      <path d={`M ${l + w * 0.12} ${top + w * 0.16} Q ${cx} ${top - w * 0.04} ${r - w * 0.12} ${top + w * 0.16}`} fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="7" strokeLinecap="round" />
+    </g>
+  );
+};
+
+// Capucha en punta que enmarca la cara
+const ArcherHood = ({ face }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, r, top, w, cx } = b;
+  const [, chin] = faceToView(0, ANCHOR_CHIN);
+  const outer = `M ${l - 20} ${chin + 14}
+    C ${l - w * 0.34} ${chin - w * 0.55} ${l - w * 0.3} ${top - w * 0.12} ${cx - w * 0.08} ${top - w * 0.24}
+    L ${cx} ${top - w * 0.38}
+    L ${cx + w * 0.08} ${top - w * 0.24}
+    C ${r + w * 0.3} ${top - w * 0.12} ${r + w * 0.34} ${chin - w * 0.55} ${r + 20} ${chin + 14}
+    Q ${cx} ${chin + 70} ${l - 20} ${chin + 14} Z`;
+  const opening = `M ${cx} ${top + w * 0.1}
+    C ${r - w * 0.05} ${top + w * 0.12} ${r + 14} ${chin - w * 0.6} ${r - 2} ${chin - w * 0.16}
+    Q ${r - w * 0.16} ${chin + 22} ${cx} ${chin + 30}
+    Q ${l + w * 0.16} ${chin + 22} ${l + 2} ${chin - w * 0.16}
+    C ${l - 14} ${chin - w * 0.6} ${l + w * 0.05} ${top + w * 0.12} ${cx} ${top + w * 0.1} Z`;
+  return (
+    <g>
+      <path d={`${outer} ${opening}`} fill="#166534" fillRule="evenodd" stroke="#052e16" strokeWidth="4" strokeLinejoin="round" />
+      <path d={opening} fill="none" stroke="#000" strokeOpacity="0.3" strokeWidth="9" />
+    </g>
+  );
+};
+
+// Casco con penacho: deja la cara libre entre las dos carrilleras
+const WarriorHelmet = ({ face, id }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, r, top, w, cx } = b;
+  const [, eyeLine] = faceToView(0, FACE_META[face].eyeY);
+  const brow = eyeLine - w * 0.14;
+  const chin = faceToView(0, ANCHOR_CHIN)[1];
+  const crest = `M ${l + w * 0.06} ${top + w * 0.06}
+    C ${l - w * 0.02} ${top - w * 0.52} ${r + w * 0.02} ${top - w * 0.52} ${r - w * 0.06} ${top + w * 0.06}
+    Q ${cx} ${top + w * 0.1} ${l + w * 0.06} ${top + w * 0.06} Z`;
+  const helmet = `M ${l - 8} ${brow}
+    C ${l - 14} ${top - w * 0.22} ${r + 14} ${top - w * 0.22} ${r + 8} ${brow}
+    L ${r + 8} ${chin - w * 0.2}
+    L ${r - w * 0.1} ${chin - w * 0.04}
+    L ${r - w * 0.07} ${brow + w * 0.12}
+    Q ${r - w * 0.2} ${brow - w * 0.04} ${cx + w * 0.07} ${brow}
+    L ${cx} ${brow + w * 0.14}
+    L ${cx - w * 0.07} ${brow}
+    Q ${l + w * 0.2} ${brow - w * 0.04} ${l + w * 0.07} ${brow + w * 0.12}
+    L ${l + w * 0.1} ${chin - w * 0.04}
+    L ${l - 8} ${chin - w * 0.2} Z`;
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}-gold`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#92400e" />
+          <stop offset="0.45" stopColor="#fde68a" />
+          <stop offset="1" stopColor="#b45309" />
+        </linearGradient>
+      </defs>
+      <path d={crest} fill="#dc2626" stroke="#450a0a" strokeWidth="4" strokeLinejoin="round" />
+      <path d={helmet} fill={`url(#${id}-gold)`} stroke="#451a03" strokeWidth="4" strokeLinejoin="round" />
+      <path d={`M ${l} ${brow - w * 0.12} Q ${cx} ${brow - w * 0.24} ${r} ${brow - w * 0.12}`} fill="none" stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  );
+};
+
+// Antifaz de velocista con alitas a los costados
+const SpeedWings = ({ face, color }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const [, eyeLine] = faceToView(0, FACE_META[face].eyeY);
+  const eye = eyeLine + 9;
+  // ala de tres plumas
+  const wing = (x, side) =>
+    `M ${x - side * 2} ${eye - 8}
+     Q ${x + side * 22} ${eye - 56} ${x + side * 66} ${eye - 62}
+     Q ${x + side * 52} ${eye - 44} ${x + side * 34} ${eye - 36}
+     Q ${x + side * 50} ${eye - 38} ${x + side * 60} ${eye - 34}
+     Q ${x + side * 46} ${eye - 16} ${x + side * 28} ${eye - 14}
+     Q ${x + side * 40} ${eye - 14} ${x + side * 46} ${eye - 8}
+     Q ${x + side * 28} ${eye + 16} ${x - side * 2} ${eye + 12} Z`;
+  return (
+    <g>
+      <path d={`${wing(b.l, -1)} ${wing(b.r, 1)}`} fill={color} stroke="#111" strokeWidth="3" strokeLinejoin="round" />
+    </g>
+  );
+};
+
+// Visor translúcido: los ojos se siguen viendo
+const TechVisor = ({ face, color }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, r, w, cx } = b;
+  const [, eyeLine] = faceToView(0, FACE_META[face].eyeY);
+  const eye = eyeLine + 9;
+  const h = w * 0.15;
+  return (
+    <g>
+      <path d={`M ${l - 4} ${eye - h} L ${r + 4} ${eye - h} L ${r - w * 0.04} ${eye + h} L ${cx + w * 0.1} ${eye + h} L ${cx} ${eye + h * 0.4} L ${cx - w * 0.1} ${eye + h} L ${l + w * 0.04} ${eye + h} Z`} fill={color} fillOpacity="0.32" stroke="#cbd5e1" strokeWidth="5" strokeLinejoin="round" />
+      <path d={`M ${l + w * 0.1} ${eye - h * 0.55} L ${l + w * 0.38} ${eye - h * 0.55}`} stroke="#fff" strokeOpacity="0.8" strokeWidth="4" strokeLinecap="round" />
+      {[l - 8, r + 8].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={eye} r="17" fill="#334155" stroke="#cbd5e1" strokeWidth="4" />
+          <circle cx={x} cy={eye} r="6" fill={color} />
+        </g>
+      ))}
+      <path d={`M ${r + 8} ${eye - 16} L ${r + 22} ${eye - 66}`} stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
+      <circle cx={r + 22} cy={eye - 70} r="7" fill={color} />
+    </g>
+  );
+};
+
+const HeroMask = ({ face, id }) => {
   const meta = FACE_META[face];
   if (!meta) return null;
   const c = heroColors(face);
+  const style = heroStyle(face);
+  if (style === 'warrior') return <WarriorHelmet face={face} id={id} />;
+  if (style === 'night') return <NightCowl face={face} />;
+  if (style === 'tech') return <TechVisor face={face} color={c.emblem} />;
   const [l, eyeLine] = faceToView(meta.left + 2, meta.eyeY);
   const [r] = faceToView(meta.right - 2, meta.eyeY);
   // Agujeros grandes: aunque la línea de ojos no sea exacta, los ojos siempre quedan adentro
@@ -571,6 +814,8 @@ const HeroMask = ({ face }) => {
     M ${cx + ex - hx} ${eye} a ${hx} ${hy} 0 1 0 ${hx * 2} 0 a ${hx} ${hy} 0 1 0 ${-hx * 2} 0 Z`;
   return (
     <g>
+      {style === 'speed' && <SpeedWings face={face} color={c.emblem} />}
+      {style === 'archer' && <ArcherHood face={face} />}
       <path d={mask} fill={shade(c.cape, -0.15)} fillRule="evenodd" stroke="#111" strokeWidth="2.5" opacity="0.96" />
     </g>
   );
@@ -1086,6 +1331,24 @@ const Crown = ({ face, id }) => {
   );
 };
 
+// Camiseta a partir de una foto de 1500x1500 con fondo transparente. Se escala para que
+// el cuello coincida con el del avatar y se recorta el interior del escote, así se ve el cuello.
+const SHIRT_SCALE = 0.36;
+const SHIRT = { x: CX - 750 * SHIRT_SCALE, y: 404 - 215 * SHIRT_SCALE, size: 1500 * SHIRT_SCALE };
+const NECK_HOLE = 'M 608 0 L 608 90 C 620 190 678 236 750 238 C 822 236 880 190 892 90 L 892 0 Z';
+
+const PhotoShirt = ({ costume, id }) => (
+  <g>
+    <defs>
+      <mask id={`${id}-neckhole`} maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}>
+        <rect width={VIEW_W} height={VIEW_H} fill="#fff" />
+        <path d={NECK_HOLE} fill="#000" transform={`translate(${SHIRT.x} ${SHIRT.y}) scale(${SHIRT_SCALE})`} />
+      </mask>
+    </defs>
+    <image href={costume.image} x={SHIRT.x} y={SHIRT.y} width={SHIRT.size} height={SHIRT.size} mask={`url(#${id}-neckhole)`} />
+  </g>
+);
+
 // Escudo sobre el pecho (lado izquierdo de quien lo viste = derecha en pantalla)
 const CREST = {
   jersey: { x: 258, y: 404, size: 66 },
@@ -1124,7 +1387,198 @@ const Crest = ({ logo, costume, id }) => {
   );
 };
 
+// ---------- Fórmula 1, Halloween, Playa y Retro: cada persona con su variante ----------
+const PEOPLE = ['Chamo', 'Exequi', 'Fran', 'Gio', 'Ivan', 'Jose', 'Juanma', 'Marian', 'Pelu'];
+const variantOf = (list, face) => list[Math.max(0, PEOPLE.indexOf(face.replace('Old', ''))) % list.length];
+
+const TEAM_COLORS = [
+  ['#dc2626', '#fde047'], ['#2563eb', '#f8fafc'], ['#f97316', '#111827'], ['#059669', '#f8fafc'], ['#111827', '#dc2626'],
+  ['#facc15', '#111827'], ['#7c3aed', '#f8fafc'], ['#db2777', '#f8fafc'], ['#0891b2', '#fde047'],
+];
+
+const RacerSuit = ({ id, face }) => {
+  const [main, trim] = variantOf(TEAM_COLORS, face);
+  return (
+    <SimpleTorso id={id} fill={main} sideOpacity={0.4}>
+      <path d="M 120 390 L 190 620 L 150 620 L 92 405 Z M 340 390 L 270 620 L 310 620 L 368 405 Z" fill={trim} />
+      <path d="M 230 410 V 620" stroke="#000" strokeOpacity="0.35" strokeWidth="5" />
+      <path d={NECKLINE} fill="none" stroke={trim} strokeWidth="24" strokeLinecap="round" />
+      <rect x="252" y="452" width="66" height="34" rx="5" fill="#fff" />
+      <text x="285" y="476" textAnchor="middle" fontSize="22" fontWeight="900" fill="#111">
+        {PEOPLE.indexOf(face.replace('Old', '')) + 1}
+      </text>
+      <rect x="140" y="458" width="58" height="12" rx="3" fill="#fff" fillOpacity="0.85" />
+    </SimpleTorso>
+  );
+};
+
+const RacerCap = ({ face }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const [main, trim] = variantOf(TEAM_COLORS, face);
+  const y = b.top + b.w * 0.2;
+  return (
+    <g>
+      <path d={`M ${b.l - 4} ${y} C ${b.l} ${b.top - b.w * 0.34} ${b.r} ${b.top - b.w * 0.34} ${b.r + 4} ${y} Z`} fill={main} stroke="#000" strokeOpacity="0.4" strokeWidth="2" />
+      <path d={`M ${b.l - 6} ${y - 2} Q ${b.cx} ${y + b.w * 0.2} ${b.r + 6} ${y - 2} Q ${b.cx} ${y - b.w * 0.08} ${b.l - 6} ${y - 2} Z`} fill={trim} />
+      <circle cx={b.cx} cy={b.top - b.w * 0.02} r={b.w * 0.08} fill={trim} />
+    </g>
+  );
+};
+
+const SPOOKS = ['vampire', 'witch', 'skeleton', 'devil', 'mummy'];
+
+const SpookyBack = ({ face }) =>
+  variantOf(SPOOKS, face) === 'vampire' ? (
+    <path d="M 60 620 L 70 420 L 130 280 L 190 390 H 270 L 330 280 L 390 420 L 400 620 Z" fill="#7f1d1d" stroke="#000" strokeWidth="4" strokeLinejoin="round" />
+  ) : null;
+
+const SpookySuit = ({ id, face }) => {
+  const kind = variantOf(SPOOKS, face);
+  const fill = { vampire: '#111114', witch: '#4c1d95', skeleton: '#0a0a0a', devil: '#b91c1c', mummy: '#d6d3c4' }[kind];
+  return (
+    <SimpleTorso id={id} fill={fill} sideOpacity={0.45}>
+      {kind === 'vampire' && (
+        <>
+          <path d="M 186 376 L 230 560 L 274 376 Z" fill="#f8fafc" />
+          <path d="M 230 410 L 208 398 V 426 Z M 230 410 L 252 398 V 426 Z" fill="#b91c1c" />
+        </>
+      )}
+      {kind === 'witch' && (
+        <>
+          <rect x="0" y="512" width="460" height="26" fill="#111" />
+          <rect x="208" y="508" width="44" height="34" fill="none" stroke="#facc15" strokeWidth="6" />
+        </>
+      )}
+      {kind === 'skeleton' && (
+        <g stroke="#f5f5f4" strokeWidth="13" strokeLinecap="round" fill="none">
+          <path d="M 230 420 V 600 M 230 440 Q 170 436 150 470 M 230 440 Q 290 436 310 470 M 230 482 Q 180 478 164 512 M 230 482 Q 280 478 296 512 M 230 524 Q 192 520 180 550 M 230 524 Q 268 520 280 550" />
+        </g>
+      )}
+      {kind === 'devil' && <path d="M 150 400 L 230 520 L 310 400 L 274 376 Q 230 424 186 376 Z" fill="#450a0a" />}
+      {kind === 'mummy' && (
+        <g stroke="#8a8677" strokeWidth="5" fill="none">
+          {[420, 450, 482, 512, 546, 580].map((y, i) => (
+            <path key={y} d={`M 0 ${y + (i % 2 ? 24 : -6)} L 460 ${y + (i % 2 ? -10 : 20)}`} />
+          ))}
+        </g>
+      )}
+    </SimpleTorso>
+  );
+};
+
+const SpookyHat = ({ face }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, r, top, w, cx } = b;
+  const kind = variantOf(SPOOKS, face);
+  if (kind === 'witch') {
+    const y = top + w * 0.24;
+    return (
+      <g>
+        <path d={`M ${l + w * 0.1} ${y} L ${cx + w * 0.04} ${top - w * 0.8} L ${cx + w * 0.34} ${top - w * 0.6} L ${cx + w * 0.16} ${top - w * 0.58} L ${r - w * 0.1} ${y} Z`} fill="#2e1065" />
+        <ellipse cx={cx} cy={y} rx={w * 0.78} ry={w * 0.1} fill="#4c1d95" stroke="#a855f7" strokeWidth="3" />
+        <path d={`M ${l + w * 0.14} ${y - w * 0.12} H ${r - w * 0.14}`} stroke="#f97316" strokeWidth="12" />
+      </g>
+    );
+  }
+  if (kind === 'devil') {
+    return (
+      <g fill="#dc2626" stroke="#450a0a" strokeWidth="3">
+        <path d={`M ${l + w * 0.12} ${top + w * 0.14} Q ${l - w * 0.16} ${top - w * 0.1} ${l + w * 0.04} ${top - w * 0.36} Q ${l + w * 0.08} ${top - w * 0.08} ${l + w * 0.32} ${top + w * 0.02} Z`} />
+        <path d={`M ${r - w * 0.12} ${top + w * 0.14} Q ${r + w * 0.16} ${top - w * 0.1} ${r - w * 0.04} ${top - w * 0.36} Q ${r - w * 0.08} ${top - w * 0.08} ${r - w * 0.32} ${top + w * 0.02} Z`} />
+      </g>
+    );
+  }
+  if (kind === 'mummy') {
+    return (
+      <g stroke="#e7e5da" strokeWidth={w * 0.09} strokeLinecap="round" fill="none">
+        <path d={`M ${l} ${top + w * 0.2} Q ${cx} ${top - w * 0.02} ${r} ${top + w * 0.12}`} />
+        <path d={`M ${l + w * 0.02} ${top + w * 0.08} Q ${cx} ${top + w * 0.14} ${r - w * 0.02} ${top + w * 0.28}`} />
+      </g>
+    );
+  }
+  return null;
+};
+
+const SHIRTS = ['#0ea5e9', '#f43f5e', '#14b8a6', '#f97316', '#8b5cf6'];
+
+const BeachShirt = ({ id, face }) => (
+  <SimpleTorso id={id} fill={variantOf(SHIRTS, face)} sideOpacity={0.3}>
+    {[[90, 450], [150, 520], [110, 590], [350, 455], [310, 535], [370, 595], [200, 580], [270, 490]].map(([x, y]) => (
+      <g key={`${x}-${y}`} transform={`translate(${x} ${y})`} fill="#fef9c3">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cx="0" cy="-11" rx="7" ry="11" transform={`rotate(${a})`} />
+        ))}
+        <circle r="6" fill="#f59e0b" />
+      </g>
+    ))}
+    <path d="M 186 376 L 230 468 L 274 376 Q 230 424 186 376 Z" fill="#000" fillOpacity="0.18" />
+    <path d="M 186 376 L 162 430 L 216 438 Z M 274 376 L 298 430 L 244 438 Z" fill="#fff" fillOpacity="0.85" />
+  </SimpleTorso>
+);
+
+const BeachHat = ({ face }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, r, top, w, cx } = b;
+  const y = top + w * 0.22;
+  return (
+    <g>
+      <ellipse cx={cx} cy={y} rx={w * 0.8} ry={w * 0.12} fill="#eab308" />
+      <path d={`M ${l + w * 0.1} ${y} C ${l + w * 0.12} ${top - w * 0.36} ${r - w * 0.12} ${top - w * 0.36} ${r - w * 0.1} ${y} Z`} fill="#facc15" />
+      <path d={`M ${l + w * 0.12} ${y - w * 0.07} H ${r - w * 0.12}`} stroke="#dc2626" strokeWidth="11" />
+    </g>
+  );
+};
+
+// Personajes originales de videojuego: armadura, mago, ninja, robot y explorador
+const HEROES = [
+  { kind: 'knight', body: '#9ca3af', detail: '#ef4444' },
+  { kind: 'wizard', body: '#3730a3', detail: '#fde047' },
+  { kind: 'ninja', body: '#1f2937', detail: '#dc2626' },
+  { kind: 'robot', body: '#0e7490', detail: '#4ade80' },
+  { kind: 'explorer', body: '#3f6212', detail: '#fbbf24' },
+];
+const PX = 24;
+const block = (x, y, w, h, fill) => <rect key={`${x}-${y}-${w}-${h}`} x={x} y={y} width={w} height={h} fill={fill} />;
+
+const PixelSuit = ({ id, face }) => {
+  const { body, detail } = variantOf(HEROES, face);
+  return (
+    <SimpleTorso id={id} fill={body} sideOpacity={0.35}>
+      <g shapeRendering="crispEdges">
+        {Array.from({ length: 80 }, (_, i) =>
+          block((i % 10) * PX * 2 + (Math.floor(i / 10) % 2) * PX, 376 + Math.floor(i / 10) * PX, PX, PX, 'rgba(0,0,0,0.16)'),
+        )}
+        {block(206, 424, 48, 144, detail)}
+        {block(158, 472, 144, 48, detail)}
+        {block(206, 472, 48, 48, '#fff')}
+      </g>
+    </SimpleTorso>
+  );
+};
+
+const PixelHat = ({ face }) => {
+  const b = headBox(face);
+  if (!b) return null;
+  const { l, top, w, cx } = b;
+  const { kind, body, detail } = variantOf(HEROES, face);
+  const u = w / 8;
+  const at = (x, y, bw, bh, fill) => block(l + x * u, top + (y + 0.8) * u, bw * u, bh * u, fill);
+  return (
+    <g shapeRendering="crispEdges">
+      {kind === 'knight' && [at(0, -1, 8, 2, body), at(1, -2, 6, 1, body), at(3, -4, 2, 2, detail), at(-0.5, 0, 1, 3, body), at(7.5, 0, 1, 3, body)]}
+      {kind === 'wizard' && [at(-1, 0, 10, 1, body), at(1, -2, 6, 2, body), at(2, -4, 4, 2, body), at(3, -6, 2, 2, body), at(3.5, -1.8, 1, 1, detail)]}
+      {kind === 'ninja' && [at(-0.3, 0.6, 8.6, 1.2, detail), at(8.3, 1.2, 1, 1, detail), at(9.3, 2, 1, 1, detail)]}
+      {kind === 'robot' && [at(0, -0.6, 8, 1.2, '#94a3b8'), block(cx - u * 0.3, top - u * 3, u * 0.6, u * 2.4, '#94a3b8'), at(3.2, -4.2, 1.6, 1.4, detail)]}
+      {kind === 'explorer' && [at(-1, 0.4, 10, 0.9, detail), at(1, -1.6, 6, 2, '#a16207'), at(1, -0.2, 6, 0.6, '#422006')]}
+    </g>
+  );
+};
+
 const BACKS = {
+  spooky: SpookyBack,
   robe: RobeBack,
   hoodie: HoodieBack,
   jersey: JerseyBack,
@@ -1137,6 +1591,7 @@ const BODIES = {
   hoodie: Hoodie,
   croupier: Croupier,
   jersey: Jersey,
+  photoShirt: PhotoShirt,
   santa: SantaCoat,
   hero: HeroSuit,
   astronaut: AstroSuit,
@@ -1145,6 +1600,10 @@ const BODIES = {
   gala: Gala,
   gaucho: Gaucho,
   royal: Royal,
+  racer: RacerSuit,
+  spooky: SpookySuit,
+  beach: BeachShirt,
+  pixel: PixelSuit,
 };
 // Lo que va encima de la cara (gorros, antifaz, casco, parche)
 const HATS = {
@@ -1156,6 +1615,10 @@ const HATS = {
   gala: [PartyHat],
   gaucho: [Boina],
   royal: [Crown],
+  racer: [RacerCap],
+  spooky: [SpookyHat],
+  beach: [BeachHat],
+  pixel: [PixelHat],
 };
 
 const CostumedAvatar = ({ face, costume, logo, name, className, alt, onlyOutfit = false }) => {
@@ -1163,7 +1626,8 @@ const CostumedAvatar = ({ face, costume, logo, name, className, alt, onlyOutfit 
   const tone = FACE_TONES[face] ?? '#c69c84';
   const Back = BACKS[costume.type];
   const Body = BODIES[costume.type] ?? Jersey;
-  const crest = logo ?? costume.logo;
+  // la foto de la camiseta ya tiene su escudo
+  const crest = costume.type === 'photoShirt' ? null : logo ?? costume.logo;
   const overlays = HATS[costume.type] ?? [];
 
   return (

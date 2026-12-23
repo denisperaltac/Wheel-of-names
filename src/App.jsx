@@ -1,4 +1,11 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { NewYearBackdrop } from './components/NewYearBackdrop';
+import { AsadoBackdrop } from './components/AsadoBackdrop';
+import { RiverBackdrop } from './components/RiverBackdrop';
+import { ThronesBackdrop } from './components/ThronesBackdrop';
+import { ClaudeBackdrop } from './components/ClaudeBackdrop';
+import { RoyalBackdrop } from './components/RoyalBackdrop';
+import { SeasonBackdrop } from './components/SeasonBackdrop';
 
 import { WheelCanvas } from './components/WheelCanvas';
 import { WinnerModal } from './components/WinnerModal';
@@ -7,6 +14,7 @@ import { PaletteSelector } from './components/PaletteSelector';
 import { PaletteModal } from './components/PaletteModal';
 import { NamesModal } from './components/NamesModal';
 import { DailyEndScreen } from './components/DailyEndScreen';
+import { SummaryModal } from './components/SummaryModal';
 import {
   DRIVER_NAMES,
   getDriverImage,
@@ -18,6 +26,17 @@ import { PALETTES, PALETTE_IDS } from './components/palettes';
 import { securePick } from './utils/secureRandom';
 
 const STORAGE_KEY = 'wheel-names';
+const DAILY_LOG_KEY = 'wheel-daily-log';
+
+// el resumen vale solo para el día en que se hizo
+const loadDailyLog = () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(DAILY_LOG_KEY));
+    return stored?.date === new Date().toDateString() ? stored.turns : [];
+  } catch {
+    return [];
+  }
+};
 const PALETTE_ROTATION_MS = 1800;
 const HOGWARTS_HOUSES = [
   {
@@ -249,6 +268,23 @@ const WheelOfNames = () => {
   const [toast, setToast] = useState(null);
   const modalOpenedAt = useRef(null);
 
+  const [dailyLog, setDailyLog] = useState(loadDailyLog);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DAILY_LOG_KEY, JSON.stringify({ date: new Date().toDateString(), turns: dailyLog }));
+    } catch {
+      // Ignorar errores de localStorage
+    }
+  }, [dailyLog]);
+
+  const logTurn = (name, { promoted, remainingSeconds = 0 }) => {
+    const seconds = Math.round((Date.now() - (modalOpenedAt.current ?? Date.now())) / 1000);
+    const over = Math.max(0, -remainingSeconds);
+    setDailyLog((prev) => [...prev, { name, seconds, over, promoted: Boolean(promoted) }]);
+  };
+
   const [paletteId, setPaletteId] = useState('argentina');
 
   useEffect(() => {
@@ -395,7 +431,8 @@ const WheelOfNames = () => {
     modalOpenedAt.current = Date.now();
   };
 
-  const handleClose = ({ telegramWalking, promoted } = {}) => {
+  const handleClose = ({ telegramWalking, promoted, remainingSeconds } = {}) => {
+    logTurn(mirrored ? winner.split("").reverse().join("") : winner, { promoted, remainingSeconds });
     const elapsed = Date.now() - (modalOpenedAt.current ?? 0);
 
     if (promoted) {
@@ -418,7 +455,7 @@ const WheelOfNames = () => {
     saveNames([...names, name]);
   };
 
-  const handleRemoveAndClose = ({ telegramWalking, promoted } = {}) => {
+  const handleRemoveAndClose = ({ telegramWalking, promoted, remainingSeconds } = {}) => {
     const elapsed = Date.now() - (modalOpenedAt.current ?? 0);
     const originalName = mirrored ? winner.split("").reverse().join("") : winner;
 
@@ -430,6 +467,9 @@ const WheelOfNames = () => {
       setToast({ name: winner });
     }
 
+    logTurn(originalName, { promoted, remainingSeconds });
+    // al pasar el último, se muestra el resumen
+    if (names.every((n) => n === originalName)) setSummaryOpen(true);
     saveNames(names.filter((n) => n !== originalName));
     setPastWinners((prev) => [...prev, originalName]);
     setWinner(null);
@@ -439,6 +479,13 @@ const WheelOfNames = () => {
 
   return (
     <div className="wheel-page" data-palette={paletteId}>
+      {paletteId === 'anioNuevo' && <NewYearBackdrop variant="page" />}
+      {paletteId === 'asado' && <AsadoBackdrop variant="page" />}
+      {paletteId === 'river' && <RiverBackdrop variant="page" />}
+      {paletteId === 'got' && <ThronesBackdrop variant="page" />}
+      {paletteId === 'claude' && <ClaudeBackdrop variant="page" />}
+      {paletteId === 'realeza' && <RoyalBackdrop variant="page" />}
+      <SeasonBackdrop theme={paletteId} variant="page" />
       <div className="wheel-page__header-left">
         <h1 className="wheel-page__title">DREAM TEAM DAILY</h1>
       </div>
@@ -448,6 +495,8 @@ const WheelOfNames = () => {
         onOpenNames={() => setNamesModalOpen(true)}
         onMirror={handleMirror}
         nameCount={names.length}
+        onOpenSummary={() => setSummaryOpen(true)}
+        turnCount={dailyLog.length}
       />
 
       <div className="wheel-page__layout">
@@ -537,6 +586,9 @@ const WheelOfNames = () => {
           onRestore={handleRestore}
           onClose={() => setNamesModalOpen(false)}
         />
+      )}
+      {summaryOpen && (
+        <SummaryModal turns={dailyLog} onClear={() => setDailyLog([])} onClose={() => setSummaryOpen(false)} />
       )}
       <span className="wheel-page__clock">{clock}</span>
     </div>
