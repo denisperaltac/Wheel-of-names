@@ -1,4 +1,4 @@
-const PaletteSelector = ({ onOpenModal, onRandom, onOpenNames, onMirror, nameCount }) => (
+const PaletteSelector = ({ onOpenModal, onRandom, onOpenNames, onMirror, nameCount, onOpenSummary, turnCount }) => (
   <div className="palette-actions">
     <button
       type="button"
@@ -89,6 +89,19 @@ const PaletteSelector = ({ onOpenModal, onRandom, onOpenNames, onMirror, nameCou
       {nameCount > 0 && (
         <span className="palette-actions__badge">{nameCount}</span>
       )}
+    </button>
+    <button
+      type="button"
+      className="palette-actions__btn palette-actions__btn--names"
+      onClick={onOpenSummary}
+      aria-label="Resumen de la daily"
+      title="Resumen de la daily"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" />
+      </svg>
+      {turnCount > 0 && <span className="palette-actions__badge">{turnCount}</span>}
     </button>
   </div>
 );

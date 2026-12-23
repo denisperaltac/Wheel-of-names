@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- tenedor parrillero con chorizo, apuntando a la izquierda -->
+  <path d="M 6 86 L 92 86 Q 108 86 112 94 L 124 94 L 124 106 L 112 106 Q 108 114 92 114 L 6 114 L 6 106 L 84 106 L 84 94 L 6 94 Z" fill="#e5e7eb" stroke="#27272a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="122" y="88" width="72" height="24" rx="10" fill="#92400e" stroke="#fde68a" stroke-width="4"/>
+  <circle cx="142" cy="100" r="4" fill="#fde68a"/><circle cx="174" cy="100" r="4" fill="#fde68a"/>
+  <rect x="24" y="72" width="54" height="56" rx="26" fill="#b45309" stroke="#431407" stroke-width="5"/>
+  <path d="M 36 82 L 64 96 M 34 100 L 62 116" stroke="#431407" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 38 80 Q 54 74 66 84" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -29,7 +29,7 @@ const COSTUMES = {
 
   // ---- Fútbol ----
   boca: { type: 'jersey', pattern: 'band', base: '#0b2e86', accent: '#f6c400', collar: '#0b2e86', trim: '#f6c400' },
-  river: { type: 'jersey', pattern: 'sash', base: '#f7f7f7', accent: '#d00027', collar: '#d00027', logo: '/Teams/River.png' },
+  river: { type: 'photoShirt', image: '/River.png' }, // foto de la camiseta, ya trae el escudo
   barcelona: { type: 'jersey', pattern: 'stripes', base: '#a50044', accent: '#004d98', collar: '#0b1f4d', trim: '#edbb00' },
   realMadrid: { type: 'jersey', pattern: 'solid', base: '#f8f8f8', collar: '#f8f8f8', trim: '#c9a227' },
   manchesterCity: { type: 'jersey', pattern: 'solid', base: '#6cabdd', collar: '#1c2c5b' },
@@ -58,6 +58,10 @@ const COSTUMES = {
   anioNuevo: { type: 'gala' },
   gaucho: { type: 'gaucho' },
   realeza: { type: 'royal' },
+  formula1: { type: 'racer' }, // los colores y disfraces por persona están en CostumedAvatar
+  halloween: { type: 'spooky' },
+  playa: { type: 'beach' },
+  retro: { type: 'pixel' },
   claude: { type: 'hoodie', base: '#d97757', strings: '#f4ece1', logo: '/centers/Claude.png', crestTint: '#f4ece1' },
 };
 

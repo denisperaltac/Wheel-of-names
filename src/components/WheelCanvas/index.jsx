@@ -201,31 +201,54 @@ const drawWheel = (
   }
 
   if (wheelStyle === 'asado') {
-    // Aro de parrilla de hierro con remaches
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius + 8 * scale, 0, 2 * Math.PI);
-    ctx.strokeStyle = '#3f3f46';
-    ctx.lineWidth = 10 * scale;
-    ctx.stroke();
-    for (let i = 0; i < 24; i += 1) {
-      const a = (i / 24) * 2 * Math.PI;
-      ctx.beginPath();
-      ctx.arc(cx + Math.cos(a) * (radius + 8 * scale), cy + Math.sin(a) * (radius + 8 * scale), 2.2 * scale, 0, 2 * Math.PI);
-      ctx.fillStyle = '#a1a1aa';
-      ctx.fill();
-    }
+    // Aro de tabla de madera con veta, sobre el resplandor de las brasas
     ctx.save();
     ctx.shadowColor = '#f97316';
-    ctx.shadowBlur = 22 * scale;
+    ctx.shadowBlur = 26 * scale;
     ctx.beginPath();
-    ctx.arc(cx, cy, radius + 13 * scale, 0, 2 * Math.PI);
-    ctx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
-    ctx.lineWidth = 2 * scale;
+    ctx.arc(cx, cy, radius + 7 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#b7793f';
+    ctx.lineWidth = 14 * scale;
     ctx.stroke();
     ctx.restore();
+    ctx.strokeStyle = 'rgba(92, 46, 14, 0.7)';
+    ctx.lineWidth = 1.4 * scale;
+    for (let i = 0; i < 40; i += 1) {
+      const a = (i / 40) * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + (3 + ((i * 7) % 9)) * scale, a, a + 0.1);
+      ctx.stroke();
+    }
   }
 
-  if (wheelStyle === 'gala' || wheelStyle === 'royal') {
+  if (['racing', 'spooky', 'beach', 'pixel'].includes(wheelStyle)) {
+    // [color base, color alterno, tramos, brillo]
+    const [base, alt, parts, glow] = {
+      racing: ['#f4f4f5', '#dc2626', 36, '#dc2626'],
+      spooky: ['#3b0764', '#f97316', 24, '#f97316'],
+      beach: ['#fef3c7', '#14b8a6', 20, '#38bdf8'],
+      pixel: ['#111827', '#4ade80', 48, '#4ade80'],
+    }[wheelStyle];
+    ctx.save();
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 24 * scale;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 7 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = base;
+    ctx.lineWidth = 13 * scale;
+    ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = alt;
+    ctx.lineWidth = 13 * scale;
+    const step = (2 * Math.PI) / parts;
+    for (let i = 0; i < parts; i += 2) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 7 * scale, i * step, (i + 1) * step);
+      ctx.stroke();
+    }
+  }
+
+  if (wheelStyle === 'royal') {
     const goldGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
     goldGrad.addColorStop(0, '#fff1b8');
     goldGrad.addColorStop(0.5, '#b8860b');
@@ -233,6 +256,24 @@ const drawWheel = (
     ctx.beginPath();
     ctx.arc(cx, cy, radius + 8 * scale, 0, 2 * Math.PI);
     ctx.strokeStyle = goldGrad;
+    ctx.lineWidth = 10 * scale;
+    ctx.stroke();
+  }
+
+  if (wheelStyle === 'gala') {
+    // Aro azul noche con doble filete dorado; las lamparitas van encima
+    ctx.save();
+    ctx.shadowColor = '#f5d76e';
+    ctx.shadowBlur = 24 * scale;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 7 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#d4af37';
+    ctx.lineWidth = 14 * scale;
+    ctx.stroke();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 7 * scale, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#17123a';
     ctx.lineWidth = 10 * scale;
     ctx.stroke();
   }
@@ -497,24 +538,18 @@ const drawWheel = (
   }
 
   if (wheelStyle === 'gala') {
-    // Destellos dorados
-    for (let i = 0; i < 14; i += 1) {
-      const a = (i / 14) * 2 * Math.PI + 0.1;
-      const sx = cx + Math.cos(a) * (radius + 8 * scale);
-      const sy = cy + Math.sin(a) * (radius + 8 * scale);
-      const k = (i % 2 === 0 ? 7 : 4.5) * scale;
+    // Lamparitas blancas y doradas
+    for (let i = 0; i < 32; i += 1) {
+      const a = (i / 32) * 2 * Math.PI;
+      const color = i % 2 === 0 ? '#ffffff' : '#f5d76e';
+      ctx.save();
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10 * scale;
       ctx.beginPath();
-      ctx.moveTo(sx, sy - k);
-      ctx.lineTo(sx + k * 0.25, sy - k * 0.25);
-      ctx.lineTo(sx + k, sy);
-      ctx.lineTo(sx + k * 0.25, sy + k * 0.25);
-      ctx.lineTo(sx, sy + k);
-      ctx.lineTo(sx - k * 0.25, sy + k * 0.25);
-      ctx.lineTo(sx - k, sy);
-      ctx.lineTo(sx - k * 0.25, sy - k * 0.25);
-      ctx.closePath();
-      ctx.fillStyle = '#fff7d1';
+      ctx.arc(cx + Math.cos(a) * (radius + 7 * scale), cy + Math.sin(a) * (radius + 7 * scale), 3.2 * scale, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
       ctx.fill();
+      ctx.restore();
     }
   }
 
@@ -568,7 +603,7 @@ const WheelCanvas = ({
   segmentLogos = null,
   logoRotationStep = 0,
 }) => {
-  const [claudeInput, setClaudeInput] = useState('');
+  const [claudeInput, setClaudeInput] = useState(CLAUDE_PHRASE); // ya viene escrita
   const claudeMatch = claudeInput.trim().toLowerCase() === CLAUDE_PHRASE.toLowerCase();
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
