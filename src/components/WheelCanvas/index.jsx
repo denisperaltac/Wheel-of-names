@@ -19,6 +19,7 @@ const DEFAULT_COLORS = [
 
 const SPIN_DURATION = 4000;
 const BASE_SIZE = 500;
+const MAX_SIZE = 600; // en pantallas grandes la rueda no crece más que esto
 
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 
@@ -723,7 +724,7 @@ const WheelCanvas = ({
       const maxH = window.innerHeight - reservedHeight;
       const maxSize = Math.min(maxW, maxH) - 16;
 
-      return Math.max(200, maxSize);
+      return Math.max(200, Math.min(maxSize, MAX_SIZE));
     };
 
     const updateSize = () => {
